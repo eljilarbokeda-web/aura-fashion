@@ -22,7 +22,7 @@ const productos = [
         nombre: "Buso Hellstar 1",
         categoria: "HOMBRE",
         descripcion: "Comodo y de buena calidad.",
-        precio: 85000,
+        precio: "consulta el precio continuando la compra",
         imagen: "BUSOHELLSTAR1.jpg"
     },
     {
@@ -30,7 +30,7 @@ const productos = [
         nombre: "Buso Hellstar 2",
         categoria: "HOMBRE",
         descripcion: "Estilo urbano y moderno.",
-        precio: 120000,
+        precio: "consulta el precio continuando la compra",
         imagen: "BUSOHELLSTAR2.jpg"
     },
     {
@@ -38,7 +38,7 @@ const productos = [
         nombre: "Sudadera Hellstar 1",
         categoria: "HOMBRE",
         descripcion: "Sudadera cómoda de alta calidad.",
-        precio: 110000,
+        precio: "consulta el precio continuando la compra",
         imagen: "SUDADERAHELLSTAR3.jpg"
     },
     {
@@ -46,7 +46,7 @@ const productos = [
         nombre: "Sudadera Hellstar 2",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y abrigado.",
-        precio: 95000,
+        precio: "consulta el precio continuando la compra",
         imagen: "SUDADERAHELLSTAR4.jpg"
     },
     {
@@ -54,55 +54,55 @@ const productos = [
         nombre: "",
         categoria: "HOMBRE",
         descripcion: ".",
-        precio: 115000,
-        imagen: "producto5.jpg"
+        precio: "consulta el precio continuando la compra",
+        imagen: "CAMISILLAGEF.jpg"
     },
     {
         id: 6,
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
-        imagen: "producto6.jpg"
+        precio: "consulta el precio continuando la compra",
+        imagen: "CAMISILLAGEFNEGRA.jpg"
     },
     {
         id: 7,
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
-        imagen: "producto7.jpg"
+        precio: "consulta el precio continuando la compra",
+        imagen: "CAMISETAGEF.jpg"
     },
     {
         id: 8,
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
-        imagen: "producto8.jpg"
+        precio: "consulta el precio continuando la compra",
+        imagen: "CAMISETAGEFBLANCA.jpg"
     },
     {
         id: 9,
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
-        imagen: "producto9.jpg"
+        precio: "consulta el precio continuando la compra",
+        imagen: "CAMISETAJORDAN.jpg"
     },
     {
         id: 10,
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 50000,
-        imagen: "producto10.jpg"
+        precio: "consulta el precio continuando la compra",
+        imagen: "CAMISETAJORDANBLANCA.jpg"
     },
     {
         id: 11,
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
+        precio: "consulta el precio continuando la compra",
         imagen: "producto9.jpg"
     },
     {
@@ -110,7 +110,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
+        precio: "consulta el precio continuando la compra",
         imagen: "producto9.jpg"
     },
     {
@@ -118,7 +118,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: 150000,
+        precio: "consulta el precio continuando la compra",
         imagen: "producto9.jpg"
     }
 ];
