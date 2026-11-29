@@ -108,7 +108,7 @@ const productos = [
         id: 9,
         nombre: "",
         marca: "JORDAN",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta JD estilo unico.",
         precio: 0,
         imagen: "CAMISETAJORDAN.jpg"
@@ -117,7 +117,7 @@ const productos = [
         id: 10,
         nombre: "",
         marca: "JORDAN",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Blanca con la calidad de JD en su fondo.",
         precio: 0,
         imagen: "CAMISETAJORDANBLANCA.jpg"
