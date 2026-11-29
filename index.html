@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aura Fashion | Tienda de Ropa </title>
+    <title>Aura Fashion | Tienda de Ropa</title>
 
     <!-- Ícono de la pestaña (Favicon) -->
     <link rel="icon" type="image/jpeg" href="favicon.jpg">
@@ -115,9 +115,18 @@
             </span>
 
             <div class="filter-actions">
-                <button type="button" id="btn-todos-productos" class="filter-reset-button is-active" onclick="filtrarPorCategoria('TODOS', true)">
+                <button type="button" id="btn-todos-productos" class="filter-reset-button is-active" onclick="verTodosLosProductos(true)">
                     Ver todos los productos
                 </button>
+
+                <input
+                    type="search"
+                    id="buscador-productos"
+                    class="search-input"
+                    placeholder="Buscar prenda por nombre..."
+                    aria-label="Buscar prenda por nombre"
+                    oninput="buscarProductos(this.value)"
+                >
             </div>
 
         </div>

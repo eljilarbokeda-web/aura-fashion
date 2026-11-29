@@ -236,7 +236,7 @@ nav a:hover {
 
 
 /* =========================
-   PRODUCTOS
+   PRODUCTOS Y BUSCADOR
 ========================= */
 
 .products-section {
@@ -268,6 +268,11 @@ nav a:hover {
 
 .filter-actions {
     margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
 .filter-reset-button {
@@ -287,6 +292,25 @@ nav a:hover {
 .filter-reset-button.is-active {
     background: #111;
     color: white;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 280px;
+    padding: 9px 16px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    background: #fff;
+    color: #222;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    border-color: #111;
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 
 .products-grid {
@@ -834,14 +858,15 @@ footer p {
 
 
 /* =========================
-   AVISO DE MANTENIMIENTO
+   AVISO DE MANTENIMIENTO (ARRIBA)
 ========================= */
 
 .maintenance-banner {
     position: fixed;
     left: 16px;
     right: 16px;
-    bottom: 16px;
+    top: 16px;
+    bottom: auto;
     z-index: 9998;
     display: none;
     align-items: center;

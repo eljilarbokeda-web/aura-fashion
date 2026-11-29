@@ -15,7 +15,7 @@ const NUMERO_WHATSAPP = "573147122064";
 const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
 
-// ORDEN DE MARCAS PARA "VER TODOS LOS PRODUCTOS"
+// ORDEN DE MARCAS PARA MOSTRAR EN ORDEN
 const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN"];
 
 
@@ -181,10 +181,12 @@ function mostrarAvisoMantenimiento() {
 
 
 // ==========================================
-// FILTRO POR CATEGORÍA Y ORDEN DE MARCAS
+// FILTRO POR CATEGORÍA, BÚSQUEDA Y ORDEN
 // ==========================================
 
 let categoriaActiva = "TODOS";
+let mostrarTodasLasPrendas = false;
+let terminoBusqueda = "";
 
 function normalizarCategoria(valor) {
     return (valor || "").trim().toUpperCase();
@@ -216,10 +218,24 @@ function obtenerPrioridadMarca(marca) {
     return idx === -1 ? ORDEN_MARCAS.length : idx;
 }
 
+function ordenarPrendasPorMarca(listaProductos) {
+    return [...listaProductos].sort((a, b) => {
+        const marcaA = obtenerMarcaProducto(a);
+        const marcaB = obtenerMarcaProducto(b);
+        const prioA = obtenerPrioridadMarca(marcaA);
+        const prioB = obtenerPrioridadMarca(marcaB);
+
+        if (prioA !== prioB) return prioA - prioB;
+        if (marcaA !== marcaB) return marcaA.localeCompare(marcaB);
+        return a.id - b.id;
+    });
+}
+
 function agruparProductosPorMarca(listaProductos) {
     const gruposMap = new Map();
+    const ordenadas = ordenarPrendasPorMarca(listaProductos);
 
-    listaProductos.forEach(producto => {
+    ordenadas.forEach(producto => {
         const marca = obtenerMarcaProducto(producto);
         if (!gruposMap.has(marca)) {
             gruposMap.set(marca, {
@@ -231,16 +247,28 @@ function agruparProductosPorMarca(listaProductos) {
         gruposMap.get(marca).items.push(producto);
     });
 
-    return Array.from(gruposMap.values()).sort((a, b) => {
-        const prioA = obtenerPrioridadMarca(a.marca);
-        const prioB = obtenerPrioridadMarca(b.marca);
-        if (prioA !== prioB) return prioA - prioB;
-        return a.marca.localeCompare(b.marca);
-    });
+    return Array.from(gruposMap.values());
 }
 
-function filtrarPorCategoria(categoria, hacerScroll = false) {
+function verTodosLosProductos(hacerScroll = true) {
+    categoriaActiva = "TODOS";
+    mostrarTodasLasPrendas = true;
+    filtrarPorCategoria("TODOS", hacerScroll, true);
+}
+
+function buscarProductos(texto) {
+    terminoBusqueda = (texto || "").trim().toLowerCase();
+    if (terminoBusqueda.length > 0) {
+        mostrarTodasLasPrendas = true;
+    }
+    mostrarProductos();
+}
+
+function filtrarPorCategoria(categoria, hacerScroll = false, expandirTodo = false) {
     categoriaActiva = normalizarCategoria(categoria) || "TODOS";
+    if (!expandirTodo && terminoBusqueda.length === 0) {
+        mostrarTodasLasPrendas = false;
+    }
 
     const tituloProductos = document.getElementById("titulo-productos");
     const btnTodos = document.getElementById("btn-todos-productos");
@@ -255,12 +283,14 @@ function filtrarPorCategoria(categoria, hacerScroll = false) {
     });
 
     if (btnTodos) {
-        btnTodos.classList.toggle("is-active", categoriaActiva === "TODOS");
+        btnTodos.classList.toggle("is-active", categoriaActiva === "TODOS" && mostrarTodasLasPrendas);
     }
 
     if (tituloProductos) {
         if (categoriaActiva === "TODOS") {
-            tituloProductos.textContent = "Productos destacados";
+            tituloProductos.textContent = mostrarTodasLasPrendas
+                ? "Todas las prendas"
+                : "Productos destacados";
         } else {
             const textoFormateado =
                 categoriaActiva.charAt(0) + categoriaActiva.slice(1).toLowerCase();
@@ -280,7 +310,8 @@ function inicializarCategorias() {
     const tarjetasCategoria = document.querySelectorAll(".category[data-categoria]");
     tarjetasCategoria.forEach(tarjeta => {
         tarjeta.addEventListener("click", () => {
-            filtrarPorCategoria(tarjeta.dataset.categoria, true);
+            mostrarTodasLasPrendas = false;
+            filtrarPorCategoria(tarjeta.dataset.categoria, true, false);
         });
     });
 }
@@ -417,7 +448,6 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
         </div>
     `;
 
-    // Miniaturas: cambia imagen principal y sincroniza prenda si coincide
     document.querySelectorAll("#catalogo-galeria .catalog-thumb").forEach(thumb => {
         thumb.addEventListener("click", () => {
             const ruta = thumb.dataset.img;
@@ -453,7 +483,6 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
         });
     });
 
-    // Botones de prendas de la marca
     document.querySelectorAll("#catalogo-items-marca .catalog-chip").forEach(chip => {
         chip.addEventListener("click", () => {
             const nuevoId = Number(chip.dataset.productoId);
@@ -463,7 +492,6 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
         });
     });
 
-    // Tallas
     document.querySelectorAll("#catalogo-tallas .catalog-chip").forEach(chip => {
         chip.addEventListener("click", () => {
             tallaSeleccionada = chip.dataset.talla || "";
@@ -473,7 +501,6 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
         });
     });
 
-    // Colores
     document.querySelectorAll("#catalogo-colores .catalog-chip").forEach(chip => {
         chip.addEventListener("click", () => {
             colorSeleccionado = chip.dataset.color || "";
@@ -483,7 +510,6 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
         });
     });
 
-    // Añadir al carrito con la imagen y opciones seleccionadas
     document.getElementById("catalogo-btn-anadir")?.addEventListener("click", () => {
         if (!productoCatalogoActual) return;
         agregarAlCarrito(productoCatalogoActual.id, null, {
@@ -532,7 +558,7 @@ function formatoPrecio(precio) {
 
 
 // ==========================================
-// MOSTRAR PRODUCTOS (RESUMIDOS POR MARCA)
+// MOSTRAR PRODUCTOS
 // ==========================================
 
 function mostrarProductos() {
@@ -541,19 +567,89 @@ function mostrarProductos() {
 
     contenedor.innerHTML = "";
 
-    const productosFiltrados = productos.filter(producto =>
+    let productosFiltrados = productos.filter(producto =>
         perteneceACategoria(producto, categoriaActiva)
     );
+
+    if (terminoBusqueda) {
+        productosFiltrados = productosFiltrados.filter(producto => {
+            const marca = obtenerMarcaProducto(producto).toLowerCase();
+            const nombre = (producto.nombre || "").toLowerCase();
+            const desc = (producto.descripcion || "").toLowerCase();
+            const cat = (producto.categoria || "").toLowerCase();
+            return (
+                nombre.includes(terminoBusqueda) ||
+                desc.includes(terminoBusqueda) ||
+                marca.includes(terminoBusqueda) ||
+                cat.includes(terminoBusqueda)
+            );
+        });
+    }
 
     if (productosFiltrados.length === 0) {
         contenedor.innerHTML = `
             <p class="empty-cart">
-                No hay productos en esta categoría por el momento.
+                No se encontraron prendas con ese filtro.
             </p>
         `;
         return;
     }
 
+    // Cuando se da clic en "Ver todos los productos" o se busca, se muestran todas las prendas sin botón "Ver catálogo"
+    if (mostrarTodasLasPrendas) {
+        const ordenadas = ordenarPrendasPorMarca(productosFiltrados);
+
+        ordenadas.forEach((producto, idx) => {
+            const marca = obtenerMarcaProducto(producto);
+            const nombreProducto = producto.nombre || `${marca} #${idx + 1}`;
+            const tarjeta = document.createElement("div");
+            tarjeta.classList.add("product-card");
+            tarjeta.addEventListener("click", () => abrirCatalogoProducto(producto.id));
+
+            tarjeta.innerHTML = `
+                <img
+                    src="${producto.imagen}"
+                    alt="${nombreProducto}"
+                    class="product-image"
+                >
+
+                <div class="product-info">
+                    <span class="product-category">
+                        ${marca} • ${producto.categoria}
+                    </span>
+
+                    <h3 class="product-name">
+                        ${nombreProducto}
+                    </h3>
+
+                    <p class="product-description">
+                        ${producto.descripcion}
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">
+                            ${formatoPrecio(producto.precio)}
+                        </span>
+
+                        <div class="product-actions" onclick="event.stopPropagation()">
+                            <button
+                                type="button"
+                                class="add-button"
+                                onclick="abrirCatalogoProducto(${producto.id})">
+                                Ver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            contenedor.appendChild(tarjeta);
+        });
+
+        return;
+    }
+
+    // Vista resumida por marca
     const gruposMarca = agruparProductosPorMarca(productosFiltrados);
 
     gruposMarca.forEach(grupo => {
@@ -906,7 +1002,7 @@ function contactarWhatsApp() {
 document.addEventListener("DOMContentLoaded", () => {
     mostrarAvisoMantenimiento();
     inicializarCategorias();
-    filtrarPorCategoria("TODOS", false);
+    filtrarPorCategoria("TODOS", false, false);
     actualizarCarrito();
 
     document.getElementById("catalogo-producto-overlay")?.addEventListener("click", (e) => {
