@@ -243,6 +243,23 @@
     </div>
 
 
+    <!-- CATÁLOGO POR MARCA / TARJETA -->
+    <div id="catalogo-producto-overlay" class="catalog-overlay" aria-hidden="true">
+        <div class="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalogo-titulo">
+            <div class="catalog-header">
+                <span id="catalogo-categoria" class="product-category">CATÁLOGO</span>
+                <button type="button" onclick="cerrarCatalogoProducto()" class="close" aria-label="Cerrar catálogo">
+                    ✕
+                </button>
+            </div>
+
+            <div id="catalogo-contenido" class="catalog-body">
+                <!-- CONTENIDO DINÁMICO DEL CATÁLOGO DE LA MARCA -->
+            </div>
+        </div>
+    </div>
+
+
     <!-- AVISO DE MANTENIMIENTO -->
     <aside id="maintenance-banner" class="maintenance-banner" role="status" aria-live="polite">
         <div class="maintenance-banner__content">
@@ -254,7 +271,6 @@
     </aside>
 
     <script src="script.js"></script>
-    <script src="maintenance.js" defer></script>
 
 </body>
 </html>
