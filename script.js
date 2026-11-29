@@ -23,7 +23,7 @@ const MENSAJE_MANTENIMIENTO = "Aviso: Estamos en mantenimiento, pero puedes segu
 const productos = [
     {
         id: 1,
-        nombre: "Buso Hellstar 1",
+        nombre: "",
         categoria: "HOMBRE",
         descripcion: "Comodo y de buena calidad.",
         precio: 0,
@@ -31,7 +31,7 @@ const productos = [
     },
     {
         id: 2,
-        nombre: "Buso Hellstar 2",
+        nombre: "",
         categoria: "HOMBRE",
         descripcion: "Estilo urbano y moderno.",
         precio: 0,
@@ -39,7 +39,7 @@ const productos = [
     },
     {
         id: 3,
-        nombre: "Sudadera Hellstar 1",
+        nombre: "",
         categoria: "HOMBRE",
         descripcion: "Sudadera cómoda de alta calidad.",
         precio: 0,
@@ -47,7 +47,7 @@ const productos = [
     },
     {
         id: 4,
-        nombre: "Sudadera Hellstar 2",
+        nombre: "",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y abrigado.",
         precio: 0,
@@ -64,7 +64,7 @@ const productos = [
     {
         id: 6,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camisilla GEF tambien viene en Color negro tu opcion segura.",
         precio: 0,
         imagen: "CAMISILLAGEFNEGRA.jpg"
@@ -72,7 +72,7 @@ const productos = [
     {
         id: 7,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta GEF comoda suave y unica para ti.",
         precio: 0,
         imagen: "CAMISETAGEF.jpg"
@@ -80,7 +80,7 @@ const productos = [
     {
         id: 8,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta GEF blanca deslubra tu estilo.",
         precio: 0,
         imagen: "CAMISETAGEFBLANCA.jpg"
@@ -88,7 +88,7 @@ const productos = [
     {
         id: 9,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta JD estilo unico.",
         precio: 0,
         imagen: "CAMISETAJORDAN.jpg"
@@ -96,7 +96,7 @@ const productos = [
     {
         id: 10,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Blanca con la calidad de JD en su fondo.",
         precio: 0,
         imagen: "CAMISETAJORDANBLANCA.jpg"
