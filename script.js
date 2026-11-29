@@ -99,7 +99,7 @@ const productos = [
         id: 6,
         nombre: "",
         marca: "GEF",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camisilla GEF tambien viene en Color negro tu opcion segura.",
         precio: 0,
         imagen: "CAMISILLAGEFNEGRA.jpg"
@@ -108,7 +108,7 @@ const productos = [
         id: 7,
         nombre: "",
         marca: "GEF",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta GEF comoda suave y unica para ti.",
         precio: 0,
         imagen: "CAMISETAGEF.jpg"
@@ -117,7 +117,7 @@ const productos = [
         id: 8,
         nombre: "",
         marca: "GEF",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta GEF blanca deslubra tu estilo.",
         precio: 0,
         imagen: "CAMISETAGEFBLANCA.jpg"
@@ -126,7 +126,7 @@ const productos = [
         id: 9,
         nombre: "",
         marca: "JORDAN",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Camiseta JD estilo unico.",
         precio: 0,
         imagen: "CAMISETAJORDAN.jpg"
@@ -135,7 +135,7 @@ const productos = [
         id: 10,
         nombre: "",
         marca: "JORDAN",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Blanca con la calidad de JD en su fondo.",
         precio: 0,
         imagen: "CAMISETAJORDANBLANCA.jpg"
@@ -155,7 +155,7 @@ const productos = [
         id: 15,
         nombre: "Buso Nike 1",
         marca: "NIKE",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Estilo deportivo y urbano con el sello de Nike.",
         precio: 0,
         imagen: "BUSONIKENEGRO.jpg",
@@ -177,7 +177,7 @@ const productos = [
         id: 17,
         nombre: "Buso Adidas 1",
         marca: "ADIDAS",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: "Prenda Adidas cómoda y moderna para cualquier ocasión.",
         precio: 0,
         imagen: "BUSOADIDASNEGRO.jpg",
@@ -187,7 +187,7 @@ const productos = [
     {
         id: 11,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: ".",
         precio: 0,
         imagen: "producto9.jpg"
@@ -195,7 +195,7 @@ const productos = [
     {
         id: 12,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: ".",
         precio: 0,
         imagen: "producto9.jpg"
@@ -203,7 +203,7 @@ const productos = [
     {
         id: 13,
         nombre: "",
-        categoria: "Novedades",
+        categoria: "HOMBRE",
         descripcion: ".",
         precio: 0,
         imagen: "producto9.jpg"
