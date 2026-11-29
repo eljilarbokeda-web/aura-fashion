@@ -16,7 +16,25 @@ const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
 
 // ORDEN DE MARCAS PARA MOSTRAR EN ORDEN
-const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN"];
+const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN", "NIKE", "ADIDAS"];
+
+// LOGO DE CADA MARCA (todos en formato .jpg)
+const LOGOS_MARCAS = {
+    HELLSTAR: "LOGOHELLSTAR.jpg",
+    GEF: "LOGOGEF.jpg",
+    JORDAN: "LOGOJORDAN.jpg",
+    NIKE: "LOGONIKE.jpg",
+    ADIDAS: "LOGOADIDAS.jpg"
+};
+
+// IMAGEN DE RESPALDO POR MARCA (si no hay logo disponible)
+const IMAGEN_PRINCIPAL_MARCA = {
+    HELLSTAR: "BUSOHELLSTAR1.jpg",
+    GEF: "CAMISILLAGEF.jpg",
+    JORDAN: "CAMISETAJORDAN.jpg",
+    NIKE: "CAMISETANIKENEGRO.jpg",
+    ADIDAS: "CAMISETAADIDASNEGRO.jpg"
+};
 
 
 // ==========================================
@@ -123,6 +141,50 @@ const productos = [
         imagen: "CAMISETAJORDANBLANCA.jpg"
     },
     {
+        id: 14,
+        nombre: "Camiseta Nike 1",
+        marca: "NIKE",
+        categoria: "HOMBRE",
+        descripcion: "Camiseta Nike cómoda y versátil para el día a día.",
+        precio: 0,
+        imagen: "CAMISETANIKENEGRO.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Blanco"]
+    },
+    {
+        id: 15,
+        nombre: "Buso Nike 1",
+        marca: "NIKE",
+        categoria: "Novedades",
+        descripcion: "Estilo deportivo y urbano con el sello de Nike.",
+        precio: 0,
+        imagen: "BUSONIKENEGRO.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Gris"]
+    },
+    {
+        id: 16,
+        nombre: "Camiseta Adidas 1",
+        marca: "ADIDAS",
+        categoria: "HOMBRE",
+        descripcion: "Camiseta Adidas fresca y cómoda con estilo clásico.",
+        precio: 0,
+        imagen: "CAMISETAADIDASNEGRO.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Blanco"]
+    },
+    {
+        id: 17,
+        nombre: "Buso Adidas 1",
+        marca: "ADIDAS",
+        categoria: "Novedades",
+        descripcion: "Prenda Adidas cómoda y moderna para cualquier ocasión.",
+        precio: 0,
+        imagen: "BUSOADIDASNEGRO.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul"]
+    },
+    {
         id: 11,
         nombre: "",
         categoria: "Novedades",
@@ -208,9 +270,46 @@ function obtenerMarcaProducto(producto) {
     const texto = `${producto.nombre || ""} ${producto.descripcion || ""}`.toUpperCase();
     if (texto.includes("HELLSTAR")) return "HELLSTAR";
     if (texto.includes("JORDAN") || texto.includes("JD")) return "JORDAN";
+    if (texto.includes("NIKE")) return "NIKE";
+    if (texto.includes("ADIDAS")) return "ADIDAS";
     if (texto.includes("GEF")) return "GEF";
 
     return (producto.categoria || "GENERAL").trim().toUpperCase();
+}
+
+function obtenerLogoMarcaHtml(marca) {
+    const marcaClave = (marca || "").trim().toUpperCase();
+    const rutaLogo = LOGOS_MARCAS[marcaClave] || "";
+
+    if (!rutaLogo) {
+        return `<span style="display:inline-flex;align-items:center;padding:2px 7px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.5px;color:#111;background:#fafafa;">${marcaClave}</span>`;
+    }
+
+    return `
+        <img
+            src="${rutaLogo}"
+            alt="Logo ${marcaClave}"
+            style="height:20px;width:auto;max-width:64px;object-fit:contain;vertical-align:middle;border-radius:3px;"
+            onerror="this.outerHTML='<span style=&quot;display:inline-flex;align-items:center;padding:2px 7px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.5px;color:#111;background:#fafafa;&quot;>${marcaClave}</span>';"
+        >
+    `;
+}
+
+function obtenerImagenPrincipalMarca(marca, itemsMarca) {
+    const marcaClave = (marca || "").trim().toUpperCase();
+    const logoMarca = LOGOS_MARCAS[marcaClave];
+
+    if (logoMarca && logoMarca.trim()) {
+        return logoMarca.trim();
+    }
+
+    const imagenConfigurada = IMAGEN_PRINCIPAL_MARCA[marcaClave];
+    if (imagenConfigurada && imagenConfigurada.trim()) {
+        return imagenConfigurada.trim();
+    }
+
+    const primeroConFoto = itemsMarca.find(item => item.imagen && item.imagen.trim());
+    return primeroConFoto ? primeroConFoto.imagen : "producto9.jpg";
 }
 
 function obtenerPrioridadMarca(marca) {
@@ -369,7 +468,12 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
     imagenCatalogoActiva = imagenInicial || producto.imagen || galeria[0];
 
     if (categoriaEl) {
-        categoriaEl.textContent = `CATÁLOGO ${marca} • ${producto.categoria}`;
+        categoriaEl.innerHTML = `
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+                ${obtenerLogoMarcaHtml(marca)}
+                <span>CATÁLOGO ${marca} • ${producto.categoria}</span>
+            </span>
+        `;
     }
 
     contenidoEl.innerHTML = `
@@ -613,9 +717,12 @@ function mostrarProductos() {
                 >
 
                 <div class="product-info">
-                    <span class="product-category">
-                        ${marca} • ${producto.categoria}
-                    </span>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                        <span class="product-category" style="margin:0;">
+                            ${marca} • ${producto.categoria}
+                        </span>
+                        ${obtenerLogoMarcaHtml(marca)}
+                    </div>
 
                     <h3 class="product-name">
                         ${nombreProducto}
@@ -653,9 +760,10 @@ function mostrarProductos() {
     gruposMarca.forEach(grupo => {
         const productoPrincipal = grupo.principal;
         const cantidadItems = grupo.items.length;
+        const imagenPortadaMarca = obtenerImagenPrincipalMarca(grupo.marca, grupo.items);
         const tarjeta = document.createElement("div");
         tarjeta.classList.add("product-card");
-        tarjeta.addEventListener("click", () => abrirCatalogoProducto(productoPrincipal.id));
+        tarjeta.addEventListener("click", () => abrirCatalogoProducto(productoPrincipal.id, productoPrincipal.imagen));
 
         const tituloTarjeta = cantidadItems > 1
             ? `Catálogo ${grupo.marca}`
@@ -667,15 +775,19 @@ function mostrarProductos() {
 
         tarjeta.innerHTML = `
             <img
-                src="${productoPrincipal.imagen}"
-                alt="${tituloTarjeta}"
+                src="${imagenPortadaMarca}"
+                alt="Logo ${grupo.marca}"
                 class="product-image"
+                style="object-fit:contain;padding:14px;background:#ffffff;"
             >
 
             <div class="product-info">
-                <span class="product-category">
-                    ${grupo.marca} • ${productoPrincipal.categoria}
-                </span>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                    <span class="product-category" style="margin:0;">
+                        ${grupo.marca} • ${productoPrincipal.categoria}
+                    </span>
+                    ${obtenerLogoMarcaHtml(grupo.marca)}
+                </div>
 
                 <h3 class="product-name">
                     ${tituloTarjeta}
@@ -694,13 +806,13 @@ function mostrarProductos() {
                         <button
                             type="button"
                             class="detail-button"
-                            onclick="abrirCatalogoProducto(${productoPrincipal.id})">
+                            onclick="abrirCatalogoProducto(${productoPrincipal.id}, '${productoPrincipal.imagen}')">
                             Ver catálogo (${cantidadItems})
                         </button>
                         <button
                             type="button"
                             class="add-button"
-                            onclick="abrirCatalogoProducto(${productoPrincipal.id})">
+                            onclick="abrirCatalogoProducto(${productoPrincipal.id}, '${productoPrincipal.imagen}')">
                             Ver
                         </button>
                     </div>
