@@ -45,7 +45,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    
+
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
@@ -200,12 +200,24 @@ nav a:hover {
 
     border: 1px solid #eee;
 
+    border-radius: 6px;
+
+    cursor: pointer;
+
     transition: 0.3s;
 }
 
 .category:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-color: #b07a5c;
+}
+
+.category.is-selected {
+    transform: translateY(-5px);
+    border-color: #111;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    background: #faf7f5;
 }
 
 .category div {
@@ -229,6 +241,7 @@ nav a:hover {
 
 .products-section {
     padding: 80px 8%;
+    scroll-margin-top: 80px;
 }
 
 .section-title {
@@ -253,6 +266,28 @@ nav a:hover {
     font-size: 14px;
 }
 
+.filter-actions {
+    margin-top: 18px;
+}
+
+.filter-reset-button {
+    padding: 9px 18px;
+    border: 1px solid #111;
+    border-radius: 25px;
+    background: transparent;
+    color: #111;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-reset-button:hover,
+.filter-reset-button.is-active {
+    background: #111;
+    color: white;
+}
 
 .products-grid {
     display: grid;
@@ -654,6 +689,52 @@ footer p {
 
 .buy-button:hover {
     background: #1da851;
+}
+
+
+/* =========================
+   AVISO DE MANTENIMIENTO
+========================= */
+
+.maintenance-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fef3c7;
+    color: #451a03;
+    border: 1px solid #f59e0b;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.maintenance-banner.is-visible {
+    display: flex;
+}
+
+.maintenance-banner__content {
+    line-height: 1.4;
+}
+
+.maintenance-banner__close {
+    border: none;
+    background: transparent;
+    color: #451a03;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
 }
 
 

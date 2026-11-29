@@ -71,28 +71,28 @@
     </section>
 
 
-    <!-- CATEGORÍAS -->
-    <section class="categories">
+    <!-- CATEGORÍAS AL INICIO -->
+    <section class="categories" id="categorias">
 
-        <div class="category">
+        <div class="category" data-categoria="MUJER">
             <div>👗</div>
             <h3>Mujer</h3>
             <p>Moda y estilo</p>
         </div>
 
-        <div class="category">
+        <div class="category" data-categoria="HOMBRE">
             <div>👕</div>
             <h3>Hombre</h3>
             <p>Estilo urbano</p>
         </div>
 
-        <div class="category">
+        <div class="category" data-categoria="NOVEDADES">
             <div>✨</div>
             <h3>Novedades</h3>
             <p>Lo más reciente</p>
         </div>
 
-        <div class="category">
+        <div class="category" data-categoria="OFERTAS">
             <div>🔥</div>
             <h3>Ofertas</h3>
             <p>Precios especiales</p>
@@ -108,11 +108,17 @@
 
             <p>CONOCE NUESTRA TIENDA</p>
 
-            <h2>Productos destacados</h2>
+            <h2 id="titulo-productos">Productos destacados</h2>
 
             <span>
                 Elige tus productos favoritos y agrégalos al carrito.
             </span>
+
+            <div class="filter-actions">
+                <button type="button" id="btn-todos-productos" class="filter-reset-button is-active" onclick="filtrarPorCategoria('TODOS', true)">
+                    Ver todos los productos
+                </button>
+            </div>
 
         </div>
 

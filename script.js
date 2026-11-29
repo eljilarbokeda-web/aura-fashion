@@ -194,6 +194,63 @@ function mostrarAvisoMantenimiento() {
 
 
 // ==========================================
+// FILTRO POR CATEGORÍA
+// ==========================================
+
+let categoriaActiva = "TODOS";
+
+function normalizarCategoria(valor) {
+    return (valor || "").trim().toUpperCase();
+}
+
+function filtrarPorCategoria(categoria, hacerScroll = false) {
+    categoriaActiva = normalizarCategoria(categoria) || "TODOS";
+
+    const tituloProductos = document.getElementById("titulo-productos");
+    const btnTodos = document.getElementById("btn-todos-productos");
+    const tarjetasCategoria = document.querySelectorAll(".category[data-categoria]");
+
+    tarjetasCategoria.forEach(tarjeta => {
+        const catTarjeta = normalizarCategoria(tarjeta.dataset.categoria);
+        tarjeta.classList.toggle(
+            "is-selected",
+            categoriaActiva !== "TODOS" && catTarjeta === categoriaActiva
+        );
+    });
+
+    if (btnTodos) {
+        btnTodos.classList.toggle("is-active", categoriaActiva === "TODOS");
+    }
+
+    if (tituloProductos) {
+        if (categoriaActiva === "TODOS") {
+            tituloProductos.textContent = "Productos destacados";
+        } else {
+            const textoFormateado =
+                categoriaActiva.charAt(0) + categoriaActiva.slice(1).toLowerCase();
+            tituloProductos.textContent = `Productos — ${textoFormateado}`;
+        }
+    }
+
+    mostrarProductos();
+
+    if (hacerScroll) {
+        const seccionProductos = document.getElementById("productos");
+        seccionProductos?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+function inicializarCategorias() {
+    const tarjetasCategoria = document.querySelectorAll(".category[data-categoria]");
+    tarjetasCategoria.forEach(tarjeta => {
+        tarjeta.addEventListener("click", () => {
+            filtrarPorCategoria(tarjeta.dataset.categoria, true);
+        });
+    });
+}
+
+
+// ==========================================
 // CARRITO
 // ==========================================
 
@@ -225,7 +282,22 @@ function mostrarProductos() {
     const contenedor = document.getElementById("productos-container");
     contenedor.innerHTML = "";
 
-    productos.forEach(producto => {
+    const productosFiltrados = categoriaActiva === "TODOS"
+        ? productos
+        : productos.filter(
+            producto => normalizarCategoria(producto.categoria) === categoriaActiva
+        );
+
+    if (productosFiltrados.length === 0) {
+        contenedor.innerHTML = `
+            <p class="empty-cart">
+                No hay productos en esta categoría por el momento.
+            </p>
+        `;
+        return;
+    }
+
+    productosFiltrados.forEach(producto => {
         const tarjeta = document.createElement("div");
         tarjeta.classList.add("product-card");
 
@@ -533,5 +605,6 @@ function contactarWhatsApp() {
 // ==========================================
 
 mostrarAvisoMantenimiento();
-mostrarProductos();
+inicializarCategorias();
+filtrarPorCategoria("TODOS", false);
 actualizarCarrito();
