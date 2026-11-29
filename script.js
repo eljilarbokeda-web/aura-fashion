@@ -10,6 +10,7 @@
 // 573001234567
 
 const NUMERO_WHATSAPP = "573147122064";
+const URL_ESTADOS_SHEETS = "https://script.google.com/macros/s/AKfycbypmRbvrpZQcLwisJDWOC-JzCOTYIfisqw328ZNlvQ0qenrucxsKpHI97Xn-ZThBbmL/exec";
 
 // AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
 const AVISO_MANTENIMIENTO_ACTIVO = true;
@@ -1053,6 +1054,178 @@ function cerrarCarrito() {
 
 
 // ==========================================
+// ESTADOS DE PEDIDO (GOOGLE SHEETS + RESPALDO)
+// ==========================================
+
+// 1 = Tu producto está en bodega
+// 2 = Tu producto está listo para salir
+// 3 = Tu producto está cerca
+// 4 = Tu producto se entregó
+const ESTADOS_PEDIDOS_MANUAL = {};
+
+const PASOS_ESTADO_PEDIDO = [
+    { paso: 1, titulo: "Tu producto está en bodega", detalle: "Estamos preparando y verificando tu prenda." },
+    { paso: 2, titulo: "Tu producto está listo para salir", detalle: "Tu pedido ya está empacado y asignado para despacho." },
+    { paso: 3, titulo: "Tu producto está cerca", detalle: "El domiciliario o transportadora va en camino hacia ti." },
+    { paso: 4, titulo: "Tu producto se entregó", detalle: "¡Gracias por comprar en Aura Fashion!" }
+];
+
+function obtenerPedidosGuardados() {
+    try {
+        return JSON.parse(localStorage.getItem("aura_pedidos") || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function guardarPedidoLocal(pedido) {
+    const lista = obtenerPedidosGuardados();
+    lista.unshift(pedido);
+    localStorage.setItem("aura_pedidos", JSON.stringify(lista.slice(0, 15)));
+}
+
+function obtenerEstadoActualPedido(pedido) {
+    if (!pedido) return 0;
+    if (ESTADOS_PEDIDOS_MANUAL[pedido.codigo]) {
+        return ESTADOS_PEDIDOS_MANUAL[pedido.codigo];
+    }
+    return pedido.estado || 1;
+}
+
+function cerrarRastreoPedido() {
+    document.getElementById("rastreo-pedido-overlay")?.remove();
+}
+
+function renderizarLineaTiempoEstado(nivelEstado) {
+    return PASOS_ESTADO_PEDIDO.map(item => {
+        const completado = item.paso <= nivelEstado;
+        const actual = item.paso === nivelEstado;
+        return `
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f0f0;">
+                <div style="
+                    width:26px;height:26px;border-radius:50%;flex-shrink:0;
+                    display:flex;align-items:center;justify-content:center;
+                    font-size:12px;font-weight:700;
+                    background:${completado ? "#111" : "#e5e5e5"};
+                    color:${completado ? "#fff" : "#777"};
+                ">
+                    ${completado ? "✓" : item.paso}
+                </div>
+                <div style="flex:1;text-align:left;">
+                    <div style="font-size:14px;font-weight:${actual ? "700" : "600"};color:${completado ? "#111" : "#888"};">
+                        ${item.titulo}
+                        ${actual ? `<span style="margin-left:6px;font-size:11px;background:#25D366;color:#fff;padding:2px 7px;border-radius:99px;">Actual</span>` : ""}
+                    </div>
+                    <div style="font-size:12px;color:#666;margin-top:2px;">${item.detalle}</div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+async function consultarEstadoEnSheets(codigo) {
+    const limpio = (codigo || "").trim().toUpperCase();
+    if (!limpio || !URL_ESTADOS_SHEETS || URL_ESTADOS_SHEETS.includes("PEGA_AQUI")) {
+        return null;
+    }
+
+    try {
+        const resp = await fetch(`${URL_ESTADOS_SHEETS}?codigo=${encodeURIComponent(limpio)}`);
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        return [1, 2, 3, 4].includes(Number(data.estado)) ? Number(data.estado) : null;
+    } catch {
+        return null;
+    }
+}
+
+async function abrirRastreoPedido(codigoInicial = "") {
+    cerrarRastreoPedido();
+    const pedidos = obtenerPedidosGuardados();
+    const codigoActivo = (codigoInicial || pedidos[0]?.codigo || "").toUpperCase();
+
+    let pedidoEncontrado = pedidos.find(p => p.codigo === codigoActivo)
+        || (ESTADOS_PEDIDOS_MANUAL[codigoActivo]
+            ? { codigo: codigoActivo, fecha: "Actualizado por tienda", items: [], estado: ESTADOS_PEDIDOS_MANUAL[codigoActivo] }
+            : (codigoActivo ? { codigo: codigoActivo, fecha: "Pedido registrado", items: [], estado: 1 } : null));
+
+    if (codigoActivo && pedidoEncontrado) {
+        const estadoSheets = await consultarEstadoEnSheets(codigoActivo);
+        if (estadoSheets) {
+            pedidoEncontrado = { ...pedidoEncontrado, estado: estadoSheets, fecha: "Actualizado en tiempo real" };
+        }
+    }
+
+    const estadoNivel = pedidoEncontrado ? obtenerEstadoActualPedido(pedidoEncontrado) : 0;
+
+    const overlay = document.createElement("div");
+    overlay.id = "rastreo-pedido-overlay";
+    overlay.style.cssText = `
+        position:fixed;inset:0;background:rgba(0,0,0,0.72);
+        display:flex;align-items:center;justify-content:center;
+        padding:16px;z-index:2100;
+    `;
+
+    overlay.innerHTML = `
+        <div style="
+            width:100%;max-width:460px;max-height:90vh;overflow-y:auto;
+            background:#fff;border-radius:10px;padding:20px;
+            box-shadow:0 20px 50px rgba(0,0,0,0.35);font-family:'Montserrat',sans-serif;
+        ">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;">
+                <h3 style="font-size:17px;color:#111;margin:0;">📦 Estado de tu producto</h3>
+                <button type="button" onclick="cerrarRastreoPedido()" style="border:none;background:transparent;font-size:22px;cursor:pointer;">✕</button>
+            </div>
+
+            <div style="display:flex;gap:8px;margin:14px 0;">
+                <input
+                    id="input-codigo-pedido"
+                    type="text"
+                    value="${codigoActivo}"
+                    placeholder="Ej: AF-4821"
+                    style="flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:6px;font-size:14px;text-transform:uppercase;"
+                >
+                <button
+                    type="button"
+                    onclick="abrirRastreoPedido(document.getElementById('input-codigo-pedido').value.trim())"
+                    class="add-button"
+                    style="padding:10px 16px;"
+                >
+                    Consultar
+                </button>
+            </div>
+
+            ${pedidoEncontrado ? `
+                <div style="background:#f9f9f9;border:1px solid #eee;border-radius:8px;padding:12px;margin-bottom:12px;text-align:left;">
+                    <div style="font-size:13px;font-weight:700;color:#111;">Pedido: ${pedidoEncontrado.codigo}</div>
+                    <div style="font-size:12px;color:#666;">${pedidoEncontrado.fecha || ""}</div>
+                    ${pedidoEncontrado.items?.length ? `
+                        <div style="font-size:12px;color:#333;margin-top:6px;">
+                            ${pedidoEncontrado.items.map(i => `• ${i.nombre} (x${i.cantidad})`).join("<br>")}
+                        </div>
+                    ` : ""}
+                </div>
+
+                <div>
+                    ${renderizarLineaTiempoEstado(estadoNivel)}
+                </div>
+            ` : `
+                <p style="font-size:13px;color:#666;padding:16px 0;text-align:center;">
+                    Ingresa tu código de pedido (ej: <strong>AF-4821</strong>) para ver en qué etapa va tu compra.
+                </p>
+            `}
+        </div>
+    `;
+
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) cerrarRastreoPedido();
+    });
+
+    document.body.appendChild(overlay);
+}
+
+
+// ==========================================
 // COMPRAR POR WHATSAPP (CON VISTA PREVIA DE IMAGEN)
 // ==========================================
 
@@ -1063,7 +1236,28 @@ function cerrarResumenCompra() {
 function enviarPedidoWhatsAppFinal() {
     if (carrito.length === 0) return;
 
-    let mensaje = "Hola, Aura Fashion 👋\n\n";
+    const codigoPedido = `AF-${Math.floor(1000 + Math.random() * 9000)}`;
+    const fecha = new Date().toLocaleDateString("es-CO", {
+        day: "2-digit", month: "short", year: "numeric"
+    });
+
+    const resumenItems = carrito.map(producto => {
+        const marca = obtenerMarcaProducto(producto);
+        return {
+            nombre: producto.nombre || `${marca} - ${producto.categoria}`,
+            cantidad: producto.cantidad
+        };
+    });
+
+    guardarPedidoLocal({
+        codigo: codigoPedido,
+        fecha,
+        estado: 1,
+        items: resumenItems
+    });
+
+    let mensaje = `Hola, Aura Fashion 👋\n\n`;
+    mensaje += `Código de pedido: *${codigoPedido}*\n`;
     mensaje += "Quiero realizar el siguiente pedido:\n\n";
 
     carrito.forEach(producto => {
@@ -1088,6 +1282,9 @@ function enviarPedidoWhatsAppFinal() {
 
     mensaje += `💰 TOTAL: ${formatoPrecio(total)}\n\n`;
     mensaje += "Quedo atento/a para confirmar mi pedido. 😊";
+
+    cerrarResumenCompra();
+    abrirRastreoPedido(codigoPedido);
 
     const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
     window.open(url, "_blank");

@@ -37,10 +37,16 @@
             <a href="#contacto">Contacto</a>
         </nav>
 
-        <button class="cart-button" onclick="abrirCarrito()">
-            🛒 Carrito
-            <span id="contador">0</span>
-        </button>
+        <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
+            <button type="button" onclick="abrirRastreoPedido()" class="cart-button">
+                📦 Estado de mi pedido
+            </button>
+
+            <button class="cart-button" onclick="abrirCarrito()">
+                🛒 Carrito
+                <span id="contador">0</span>
+            </button>
+        </div>
 
     </header>
 
