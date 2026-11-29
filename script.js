@@ -2,11 +2,21 @@
 // CONFIGURACIÓN
 // ==========================================
 
+// PON AQUÍ TU NÚMERO DE WHATSAPP
+// IMPORTANTE:
+// Colombia = 57
+//
+// Ejemplo:
+// 573001234567
+
 const NUMERO_WHATSAPP = "573147122064";
 
 // AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
 const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
+
+// ORDEN DE MARCAS PARA "VER TODOS LOS PRODUCTOS"
+const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN"];
 
 
 // ==========================================
@@ -16,7 +26,7 @@ const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes segui
 const productos = [
     {
         id: 1,
-        nombre: "",
+        nombre: "Buso Hellstar 1",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Comodo y de buena calidad.",
@@ -27,7 +37,7 @@ const productos = [
     },
     {
         id: 2,
-        nombre: "",
+        nombre: "Buso Hellstar 2",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Estilo urbano y moderno.",
@@ -38,7 +48,7 @@ const productos = [
     },
     {
         id: 3,
-        nombre: "",
+        nombre: "Sudadera Hellstar 1",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Sudadera cómoda de alta calidad.",
@@ -49,7 +59,7 @@ const productos = [
     },
     {
         id: 4,
-        nombre: "",
+        nombre: "Sudadera Hellstar 2",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y abrigado.",
@@ -171,7 +181,7 @@ function mostrarAvisoMantenimiento() {
 
 
 // ==========================================
-// FILTRO POR CATEGORÍA
+// FILTRO POR CATEGORÍA Y ORDEN DE MARCAS
 // ==========================================
 
 let categoriaActiva = "TODOS";
@@ -186,6 +196,47 @@ function perteneceACategoria(producto, categoria) {
 
     const categoriaProducto = normalizarCategoria(producto.categoria);
     return categoriaProducto === filtro;
+}
+
+function obtenerMarcaProducto(producto) {
+    if (producto.marca && producto.marca.trim()) {
+        return producto.marca.trim().toUpperCase();
+    }
+
+    const texto = `${producto.nombre || ""} ${producto.descripcion || ""}`.toUpperCase();
+    if (texto.includes("HELLSTAR")) return "HELLSTAR";
+    if (texto.includes("JORDAN") || texto.includes("JD")) return "JORDAN";
+    if (texto.includes("GEF")) return "GEF";
+
+    return (producto.categoria || "GENERAL").trim().toUpperCase();
+}
+
+function obtenerPrioridadMarca(marca) {
+    const idx = ORDEN_MARCAS.indexOf(marca);
+    return idx === -1 ? ORDEN_MARCAS.length : idx;
+}
+
+function agruparProductosPorMarca(listaProductos) {
+    const gruposMap = new Map();
+
+    listaProductos.forEach(producto => {
+        const marca = obtenerMarcaProducto(producto);
+        if (!gruposMap.has(marca)) {
+            gruposMap.set(marca, {
+                marca,
+                principal: producto,
+                items: []
+            });
+        }
+        gruposMap.get(marca).items.push(producto);
+    });
+
+    return Array.from(gruposMap.values()).sort((a, b) => {
+        const prioA = obtenerPrioridadMarca(a.marca);
+        const prioB = obtenerPrioridadMarca(b.marca);
+        if (prioA !== prioB) return prioA - prioB;
+        return a.marca.localeCompare(b.marca);
+    });
 }
 
 function filtrarPorCategoria(categoria, hacerScroll = false) {
@@ -244,19 +295,6 @@ let tallaSeleccionada = "";
 let colorSeleccionado = "";
 let imagenCatalogoActiva = "";
 
-function obtenerMarcaProducto(producto) {
-    if (producto.marca && producto.marca.trim()) {
-        return producto.marca.trim().toUpperCase();
-    }
-
-    const texto = `${producto.nombre || ""} ${producto.descripcion || ""}`.toUpperCase();
-    if (texto.includes("HELLSTAR")) return "HELLSTAR";
-    if (texto.includes("JORDAN") || texto.includes("JD")) return "JORDAN";
-    if (texto.includes("GEF")) return "GEF";
-
-    return (producto.categoria || "GENERAL").trim().toUpperCase();
-}
-
 function obtenerProductosDeMarca(producto) {
     const marca = obtenerMarcaProducto(producto);
     const mismos = productos.filter(item => obtenerMarcaProducto(item) === marca);
@@ -285,7 +323,8 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
     const marca = obtenerMarcaProducto(producto);
     const itemsMarca = obtenerProductosDeMarca(producto);
     const galeria = obtenerGaleriaMarca(producto, itemsMarca);
-    const nombreProducto = producto.nombre || `${marca} #${producto.id}`;
+    const idxActual = itemsMarca.findIndex(item => item.id === producto.id);
+    const nombreProducto = producto.nombre || `${marca} #${idxActual + 1}`;
 
     const tallas = Array.isArray(producto.tallas) && producto.tallas.length > 0
         ? producto.tallas
@@ -317,8 +356,8 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
                         <img
                             src="${img}"
                             alt="${marca}"
+                            data-img="${img}"
                             class="catalog-thumb ${img === imagenCatalogoActiva ? "is-selected" : ""}"
-                            onclick="cambiarFotoCatalogo('${img}', this)"
                         >
                     `).join("")}
                 </div>
@@ -326,19 +365,19 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
 
             <div>
                 <h2 id="catalogo-titulo" class="product-name">${nombreProducto}</h2>
-                <p class="product-description">${producto.descripcion}</p>
-                <div class="price" style="margin-bottom: 12px;">${formatoPrecio(producto.precio)}</div>
+                <p id="catalogo-descripcion" class="product-description">${producto.descripcion}</p>
+                <div id="catalogo-precio" class="price" style="margin-bottom: 12px;">${formatoPrecio(producto.precio)}</div>
 
                 <div class="catalog-options">
                     <label>Prendas disponibles de ${marca}:</label>
                     <div class="catalog-chips" id="catalogo-items-marca">
-                        ${itemsMarca.map(item => {
-                            const tituloItem = item.nombre || `${marca} #${item.id}`;
+                        ${itemsMarca.map((item, idx) => {
+                            const tituloItem = item.nombre || `${marca} #${idx + 1}`;
                             return `
                                 <button
                                     type="button"
+                                    data-producto-id="${item.id}"
                                     class="catalog-chip ${item.id === producto.id ? "is-selected" : ""}"
-                                    onclick="abrirCatalogoProducto(${item.id})"
                                 >${tituloItem}</button>
                             `;
                         }).join("")}
@@ -349,8 +388,8 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
                         ${tallas.map((talla, idx) => `
                             <button
                                 type="button"
+                                data-talla="${talla}"
                                 class="catalog-chip ${idx === 0 ? "is-selected" : ""}"
-                                onclick="seleccionarOpcionCatalogo('talla', '${talla}', this)"
                             >${talla}</button>
                         `).join("")}
                     </div>
@@ -360,8 +399,8 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
                         ${colores.map((color, idx) => `
                             <button
                                 type="button"
+                                data-color="${color}"
                                 class="catalog-chip ${idx === 0 ? "is-selected" : ""}"
-                                onclick="seleccionarOpcionCatalogo('color', '${color}', this)"
                             >${color}</button>
                         `).join("")}
                     </div>
@@ -369,51 +408,94 @@ function abrirCatalogoProducto(id, imagenInicial = "") {
 
                 <button
                     type="button"
+                    id="catalogo-btn-anadir"
                     class="buy-button"
-                    onclick="agregarDesdeCatalogo()"
                 >
-                    + Añadir al carrito
+                    Añadir o continuar con tu compra
                 </button>
             </div>
         </div>
     `;
 
+    // Miniaturas: cambia imagen principal y sincroniza prenda si coincide
+    document.querySelectorAll("#catalogo-galeria .catalog-thumb").forEach(thumb => {
+        thumb.addEventListener("click", () => {
+            const ruta = thumb.dataset.img;
+            if (!ruta) return;
+
+            imagenCatalogoActiva = ruta;
+            const imgPrincipal = document.getElementById("catalogo-imagen-principal");
+            if (imgPrincipal) imgPrincipal.src = ruta;
+
+            document.querySelectorAll("#catalogo-galeria .catalog-thumb").forEach(t => {
+                t.classList.toggle("is-selected", t === thumb);
+            });
+
+            const productoCoincidente = itemsMarca.find(p => p.imagen === ruta);
+            if (productoCoincidente && productoCoincidente.id !== productoCatalogoActual?.id) {
+                productoCatalogoActual = productoCoincidente;
+                const tituloEl = document.getElementById("catalogo-titulo");
+                const descEl = document.getElementById("catalogo-descripcion");
+                const precioEl = document.getElementById("catalogo-precio");
+                const idxPrenda = itemsMarca.findIndex(p => p.id === productoCoincidente.id);
+
+                if (tituloEl) tituloEl.textContent = productoCoincidente.nombre || `${marca} #${idxPrenda + 1}`;
+                if (descEl) descEl.textContent = productoCoincidente.descripcion || "";
+                if (precioEl) precioEl.textContent = formatoPrecio(productoCoincidente.precio);
+
+                document.querySelectorAll("#catalogo-items-marca .catalog-chip").forEach(chip => {
+                    chip.classList.toggle(
+                        "is-selected",
+                        Number(chip.dataset.productoId) === productoCoincidente.id
+                    );
+                });
+            }
+        });
+    });
+
+    // Botones de prendas de la marca
+    document.querySelectorAll("#catalogo-items-marca .catalog-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            const nuevoId = Number(chip.dataset.productoId);
+            if (!Number.isNaN(nuevoId)) {
+                abrirCatalogoProducto(nuevoId);
+            }
+        });
+    });
+
+    // Tallas
+    document.querySelectorAll("#catalogo-tallas .catalog-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            tallaSeleccionada = chip.dataset.talla || "";
+            document.querySelectorAll("#catalogo-tallas .catalog-chip").forEach(c => {
+                c.classList.toggle("is-selected", c === chip);
+            });
+        });
+    });
+
+    // Colores
+    document.querySelectorAll("#catalogo-colores .catalog-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            colorSeleccionado = chip.dataset.color || "";
+            document.querySelectorAll("#catalogo-colores .catalog-chip").forEach(c => {
+                c.classList.toggle("is-selected", c === chip);
+            });
+        });
+    });
+
+    // Añadir al carrito con la imagen y opciones seleccionadas
+    document.getElementById("catalogo-btn-anadir")?.addEventListener("click", () => {
+        if (!productoCatalogoActual) return;
+        agregarAlCarrito(productoCatalogoActual.id, null, {
+            talla: tallaSeleccionada,
+            color: colorSeleccionado,
+            imagen: imagenCatalogoActiva || productoCatalogoActual.imagen
+        });
+        cerrarCatalogoProducto();
+    });
+
     overlay.classList.add("active");
     overlay.setAttribute("aria-hidden", "false");
-}
-
-function cambiarFotoCatalogo(rutaImagen, miniatura) {
-    imagenCatalogoActiva = rutaImagen;
-    const imgPrincipal = document.getElementById("catalogo-imagen-principal");
-    if (imgPrincipal) {
-        imgPrincipal.src = rutaImagen;
-    }
-    document.querySelectorAll("#catalogo-galeria .catalog-thumb").forEach(thumb => {
-        thumb.classList.toggle("is-selected", thumb === miniatura);
-    });
-}
-
-function seleccionarOpcionCatalogo(tipo, valor, boton) {
-    if (tipo === "talla") {
-        tallaSeleccionada = valor;
-        document.querySelectorAll("#catalogo-tallas .catalog-chip").forEach(chip => {
-            chip.classList.toggle("is-selected", chip === boton);
-        });
-    } else if (tipo === "color") {
-        colorSeleccionado = valor;
-        document.querySelectorAll("#catalogo-colores .catalog-chip").forEach(chip => {
-            chip.classList.toggle("is-selected", chip === boton);
-        });
-    }
-}
-
-function agregarDesdeCatalogo() {
-    if (!productoCatalogoActual) return;
-    agregarAlCarrito(productoCatalogoActual.id, null, {
-        talla: tallaSeleccionada,
-        color: colorSeleccionado
-    });
-    cerrarCatalogoProducto();
 }
 
 function cerrarCatalogoProducto() {
@@ -450,7 +532,7 @@ function formatoPrecio(precio) {
 
 
 // ==========================================
-// MOSTRAR PRODUCTOS
+// MOSTRAR PRODUCTOS (RESUMIDOS POR MARCA)
 // ==========================================
 
 function mostrarProductos() {
@@ -472,50 +554,60 @@ function mostrarProductos() {
         return;
     }
 
-    productosFiltrados.forEach(producto => {
+    const gruposMarca = agruparProductosPorMarca(productosFiltrados);
+
+    gruposMarca.forEach(grupo => {
+        const productoPrincipal = grupo.principal;
+        const cantidadItems = grupo.items.length;
         const tarjeta = document.createElement("div");
         tarjeta.classList.add("product-card");
-        tarjeta.addEventListener("click", () => abrirCatalogoProducto(producto.id));
+        tarjeta.addEventListener("click", () => abrirCatalogoProducto(productoPrincipal.id));
 
-        const nombreProducto = producto.nombre || producto.categoria;
+        const tituloTarjeta = cantidadItems > 1
+            ? `Catálogo ${grupo.marca}`
+            : (productoPrincipal.nombre || grupo.marca);
+
+        const descripcionTarjeta = cantidadItems > 1
+            ? `${cantidadItems} referencias disponibles de ${grupo.marca}. Toca para ver todas y elegir.`
+            : productoPrincipal.descripcion;
 
         tarjeta.innerHTML = `
             <img
-                src="${producto.imagen}"
-                alt="${nombreProducto}"
+                src="${productoPrincipal.imagen}"
+                alt="${tituloTarjeta}"
                 class="product-image"
             >
 
             <div class="product-info">
                 <span class="product-category">
-                    ${producto.categoria}
+                    ${grupo.marca} • ${productoPrincipal.categoria}
                 </span>
 
                 <h3 class="product-name">
-                    ${nombreProducto}
+                    ${tituloTarjeta}
                 </h3>
 
                 <p class="product-description">
-                    ${producto.descripcion}
+                    ${descripcionTarjeta}
                 </p>
 
                 <div class="product-bottom">
                     <span class="price">
-                        ${formatoPrecio(producto.precio)}
+                        ${formatoPrecio(productoPrincipal.precio)}
                     </span>
 
                     <div class="product-actions" onclick="event.stopPropagation()">
                         <button
                             type="button"
                             class="detail-button"
-                            onclick="abrirCatalogoProducto(${producto.id})">
-                            Catálogo
+                            onclick="abrirCatalogoProducto(${productoPrincipal.id})">
+                            Ver catálogo (${cantidadItems})
                         </button>
                         <button
                             type="button"
                             class="add-button"
-                            onclick="agregarAlCarrito(${producto.id}, this)">
-                            + Añadir
+                            onclick="abrirCatalogoProducto(${productoPrincipal.id})">
+                            Ver
                         </button>
                     </div>
                 </div>
@@ -584,7 +676,8 @@ function agregarAlCarrito(id, boton, variante = {}) {
 
     const talla = variante.talla || "";
     const color = variante.color || "";
-    const claveItem = `${id}__${talla}__${color}`;
+    const imagenElegida = variante.imagen || producto.imagen;
+    const claveItem = `${id}__${talla}__${color}__${imagenElegida}`;
 
     const productoExistente = carrito.find(item => item.claveItem === claveItem);
 
@@ -593,6 +686,7 @@ function agregarAlCarrito(id, boton, variante = {}) {
     } else {
         carrito.push({
             ...producto,
+            imagen: imagenElegida,
             claveItem,
             talla,
             color,
