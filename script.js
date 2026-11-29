@@ -13,7 +13,7 @@ const NUMERO_WHATSAPP = "573147122064";
 
 // URL base de tu tienda en GitHub Pages (terminada en /)
 // Ejemplo: "https://tu-usuario.github.io/aura-fashion/"
-const URL_BASE_TIENDA = "";
+const URL_BASE_TIENDA = "https://eljilarbokeda-web.github.io/aura-fashion/#productos";
 
 // AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
 const AVISO_MANTENIMIENTO_ACTIVO = true;
