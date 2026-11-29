@@ -1181,7 +1181,7 @@ async function abrirRastreoPedido(codigoInicial = "") {
                 <input
                     id="input-codigo-pedido"
                     type="text"
-                    value="${codigoActivo}"
+                    value="$"
                     placeholder="Ej: AF-4821"
                     style="flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:6px;font-size:14px;text-transform:uppercase;"
                 >
