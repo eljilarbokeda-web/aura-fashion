@@ -11,6 +11,10 @@
 
 const NUMERO_WHATSAPP = "573147122064";
 
+// AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
+const AVISO_MANTENIMIENTO_ACTIVO = true;
+const MENSAJE_MANTENIMIENTO = "Aviso: Estamos en mantenimiento, pero puedes seguir viendo los productos.";
+
 
 // ==========================================
 // PRODUCTOS
@@ -22,7 +26,7 @@ const productos = [
         nombre: "Buso Hellstar 1",
         categoria: "HOMBRE",
         descripcion: "Comodo y de buena calidad.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "BUSOHELLSTAR1.jpg"
     },
     {
@@ -30,7 +34,7 @@ const productos = [
         nombre: "Buso Hellstar 2",
         categoria: "HOMBRE",
         descripcion: "Estilo urbano y moderno.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "BUSOHELLSTAR2.jpg"
     },
     {
@@ -38,7 +42,7 @@ const productos = [
         nombre: "Sudadera Hellstar 1",
         categoria: "HOMBRE",
         descripcion: "Sudadera cómoda de alta calidad.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "SUDADERAHELLSTAR3.jpg"
     },
     {
@@ -46,7 +50,7 @@ const productos = [
         nombre: "Sudadera Hellstar 2",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y abrigado.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "SUDADERAHELLSTAR4.jpg"
     },
     {
@@ -54,7 +58,7 @@ const productos = [
         nombre: "",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y unicomo, como solo GEF lo sabe hacer.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "CAMISILLAGEF.jpg"
     },
     {
@@ -62,7 +66,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: "Camisilla GEF tambien viene en Color negro tu opcion segura.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "CAMISILLAGEFNEGRA.jpg"
     },
     {
@@ -70,7 +74,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: "Camiseta GEF comoda suave y unica para ti.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "CAMISETAGEF.jpg"
     },
     {
@@ -78,7 +82,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: "Camiseta GEF blanca deslubra tu estilo.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "CAMISETAGEFBLANCA.jpg"
     },
     {
@@ -86,7 +90,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: "Camiseta JD estilo unico.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "CAMISETAJORDAN.jpg"
     },
     {
@@ -94,7 +98,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: "Blanca con la calidad de JD en su fondo.",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "CAMISETAJORDANBLANCA.jpg"
     },
     {
@@ -102,7 +106,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "producto9.jpg"
     },
     {
@@ -110,7 +114,7 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "producto9.jpg"
     },
     {
@@ -118,10 +122,75 @@ const productos = [
         nombre: "",
         categoria: "Novedades",
         descripcion: ".",
-        precio: "consulta el precio continuando la compra",
+        precio: 0,
         imagen: "producto9.jpg"
     }
 ];
+
+
+// ==========================================
+// AVISO DE MANTENIMIENTO (CADA CARGA)
+// ==========================================
+
+function mostrarAvisoMantenimiento() {
+    if (!AVISO_MANTENIMIENTO_ACTIVO) return;
+
+    const avisoPreexistente = document.getElementById("aviso-mantenimiento");
+    if (avisoPreexistente) {
+        avisoPreexistente.remove();
+    }
+
+    const aviso = document.createElement("div");
+    aviso.id = "aviso-mantenimiento";
+
+    const texto = document.createElement("span");
+    texto.textContent = MENSAJE_MANTENIMIENTO;
+
+    const botonCerrar = document.createElement("button");
+    botonCerrar.type = "button";
+    botonCerrar.textContent = "×";
+    botonCerrar.setAttribute("aria-label", "Cerrar aviso");
+    botonCerrar.style.cssText = [
+        "background:transparent",
+        "border:none",
+        "color:#451a03",
+        "font-size:20px",
+        "line-height:1",
+        "cursor:pointer",
+        "padding:0 4px"
+    ].join(";");
+
+    botonCerrar.addEventListener("click", () => {
+        aviso.remove();
+    });
+
+    Object.assign(aviso.style, {
+        position: "fixed",
+        top: "16px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: "calc(100% - 32px)",
+        maxWidth: "680px",
+        backgroundColor: "#fef3c7",
+        color: "#451a03",
+        border: "1px solid #f59e0b",
+        padding: "12px 16px",
+        borderRadius: "10px",
+        boxShadow: "0 8px 24px rgba(0, 0, 0, 0.18)",
+        fontFamily: "'Montserrat', sans-serif",
+        fontSize: "13px",
+        fontWeight: "600",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "12px",
+        zIndex: "9998"
+    });
+
+    aviso.appendChild(texto);
+    aviso.appendChild(botonCerrar);
+    document.body.appendChild(aviso);
+}
 
 
 // ==========================================
@@ -136,6 +205,10 @@ let carrito = [];
 // ==========================================
 
 function formatoPrecio(precio) {
+    if (!precio || precio <= 0) {
+        return "Consultar al continuar";
+    }
+
     return precio.toLocaleString("es-CO", {
         style: "currency",
         currency: "COP",
@@ -156,10 +229,12 @@ function mostrarProductos() {
         const tarjeta = document.createElement("div");
         tarjeta.classList.add("product-card");
 
+        const nombreProducto = producto.nombre || producto.categoria;
+
         tarjeta.innerHTML = `
             <img
                 src="${producto.imagen}"
-                alt="${producto.nombre}"
+                alt="${nombreProducto}"
                 class="product-image"
             >
 
@@ -169,7 +244,7 @@ function mostrarProductos() {
                 </span>
 
                 <h3 class="product-name">
-                    ${producto.nombre}
+                    ${nombreProducto}
                 </h3>
 
                 <p class="product-description">
@@ -200,7 +275,6 @@ function mostrarProductos() {
 // ==========================================
 
 function mostrarNotificacion(mensaje) {
-    // Si ya hay una notificación en pantalla, la quitamos para que no se monten
     const alertaPrevia = document.getElementById("notificacion-carrito");
     if (alertaPrevia) {
         alertaPrevia.remove();
@@ -230,13 +304,11 @@ function mostrarNotificacion(mensaje) {
 
     document.body.appendChild(toast);
 
-    // Animación de entrada
     setTimeout(() => {
         toast.style.opacity = "1";
         toast.style.transform = "translateY(0)";
     }, 10);
 
-    // Desaparece después de 2.5 segundos
     setTimeout(() => {
         toast.style.opacity = "0";
         toast.style.transform = "translateY(10px)";
@@ -264,10 +336,8 @@ function agregarAlCarrito(id, boton) {
 
     actualizarCarrito();
 
-    // 1. Mostrar notificación flotante en la esquina
     mostrarNotificacion("🛍️ Añadiste una compra al carrito");
 
-    // 2. Cambiar temporalmente el botón presionado
     if (boton) {
         const textoOriginal = boton.innerText;
         boton.innerText = "✓ Añadido";
@@ -313,15 +383,17 @@ function actualizarCarrito() {
         const item = document.createElement("div");
         item.classList.add("cart-item");
 
+        const nombreProducto = producto.nombre || producto.categoria;
+
         item.innerHTML = `
             <img
                 src="${producto.imagen}"
-                alt="${producto.nombre}"
+                alt="${nombreProducto}"
             >
 
             <div class="cart-item-info">
                 <h4>
-                    ${producto.nombre}
+                    ${nombreProducto}
                 </h4>
 
                 <div class="cart-item-price">
@@ -421,9 +493,10 @@ function comprarWhatsApp() {
     mensaje += "Quiero realizar el siguiente pedido:\n\n";
 
     carrito.forEach(producto => {
+        const nombreProducto = producto.nombre || producto.categoria;
         const subtotal = producto.precio * producto.cantidad;
 
-        mensaje += `🛍️ ${producto.nombre}\n`;
+        mensaje += `🛍️ ${nombreProducto}\n`;
         mensaje += `Cantidad: ${producto.cantidad}\n`;
         mensaje += `Precio: ${formatoPrecio(producto.precio)}\n`;
         mensaje += `Subtotal: ${formatoPrecio(subtotal)}\n\n`;
@@ -459,5 +532,6 @@ function contactarWhatsApp() {
 // INICIAR PÁGINA
 // ==========================================
 
+mostrarAvisoMantenimiento();
 mostrarProductos();
 actualizarCarrito();
