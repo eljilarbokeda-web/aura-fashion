@@ -53,7 +53,7 @@ const productos = [
         id: 5,
         nombre: "",
         categoria: "HOMBRE",
-        descripcion: ".",
+        descripcion: "Diseño exclusivo y unicomo, como solo GEF lo sabe hacer.",
         precio: "consulta el precio continuando la compra",
         imagen: "CAMISILLAGEF.jpg"
     },
@@ -61,7 +61,7 @@ const productos = [
         id: 6,
         nombre: "",
         categoria: "Novedades",
-        descripcion: ".",
+        descripcion: "Camisilla GEF tambien viene en Color negro tu opcion segura.",
         precio: "consulta el precio continuando la compra",
         imagen: "CAMISILLAGEFNEGRA.jpg"
     },
@@ -69,7 +69,7 @@ const productos = [
         id: 7,
         nombre: "",
         categoria: "Novedades",
-        descripcion: ".",
+        descripcion: "Camiseta GEF comoda suave y unica para ti.",
         precio: "consulta el precio continuando la compra",
         imagen: "CAMISETAGEF.jpg"
     },
@@ -77,7 +77,7 @@ const productos = [
         id: 8,
         nombre: "",
         categoria: "Novedades",
-        descripcion: ".",
+        descripcion: "Camiseta GEF blanca deslubra tu estilo.",
         precio: "consulta el precio continuando la compra",
         imagen: "CAMISETAGEFBLANCA.jpg"
     },
@@ -85,7 +85,7 @@ const productos = [
         id: 9,
         nombre: "",
         categoria: "Novedades",
-        descripcion: ".",
+        descripcion: "Camiseta JD estilo unico.",
         precio: "consulta el precio continuando la compra",
         imagen: "CAMISETAJORDAN.jpg"
     },
@@ -93,7 +93,7 @@ const productos = [
         id: 10,
         nombre: "",
         categoria: "Novedades",
-        descripcion: ".",
+        descripcion: "Blanca con la calidad de JD en su fondo.",
         precio: "consulta el precio continuando la compra",
         imagen: "CAMISETAJORDANBLANCA.jpg"
     },
