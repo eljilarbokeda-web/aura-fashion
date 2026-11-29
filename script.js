@@ -11,6 +11,10 @@
 
 const NUMERO_WHATSAPP = "573147122064";
 
+// URL base de tu tienda en GitHub Pages (terminada en /)
+// Ejemplo: "https://tu-usuario.github.io/aura-fashion/"
+const URL_BASE_TIENDA = "";
+
 // AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
 const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
@@ -108,7 +112,7 @@ const productos = [
         id: 9,
         nombre: "",
         marca: "JORDAN",
-        categoria: "HOMBRE",
+        categoria: "Novedades",
         descripcion: "Camiseta JD estilo unico.",
         precio: 0,
         imagen: "CAMISETAJORDAN.jpg"
@@ -117,7 +121,7 @@ const productos = [
         id: 10,
         nombre: "",
         marca: "JORDAN",
-        categoria: "HOMBRE",
+        categoria: "Novedades",
         descripcion: "Blanca con la calidad de JD en su fondo.",
         precio: 0,
         imagen: "CAMISETAJORDANBLANCA.jpg"
@@ -595,7 +599,6 @@ function mostrarProductos() {
         return;
     }
 
-    // Cuando se da clic en "Ver todos los productos" o se busca, se muestran todas las prendas sin botón "Ver catálogo"
     if (mostrarTodasLasPrendas) {
         const ordenadas = ordenarPrendasPorMarca(productosFiltrados);
 
@@ -649,7 +652,6 @@ function mostrarProductos() {
         return;
     }
 
-    // Vista resumida por marca
     const gruposMarca = agruparProductosPorMarca(productosFiltrados);
 
     gruposMarca.forEach(grupo => {
@@ -946,6 +948,19 @@ function cerrarCarrito() {
 // COMPRAR POR WHATSAPP
 // ==========================================
 
+function obtenerUrlImagenWhatsApp(rutaImagen) {
+    if (!rutaImagen) return "";
+    if (/^https?:\/\//i.test(rutaImagen)) {
+        return rutaImagen;
+    }
+    if (URL_BASE_TIENDA && URL_BASE_TIENDA.trim()) {
+        const baseLimpia = URL_BASE_TIENDA.trim().replace(/\/+$/, "");
+        const rutaLimpia = rutaImagen.replace(/^\/+/, "");
+        return `${baseLimpia}/${rutaLimpia}`;
+    }
+    return rutaImagen;
+}
+
 function comprarWhatsApp() {
     if (carrito.length === 0) {
         alert("Tu carrito está vacío.");
@@ -962,11 +977,16 @@ function comprarWhatsApp() {
             producto.talla ? `Talla ${producto.talla}` : "",
             producto.color ? `Color ${producto.color}` : ""
         ].filter(Boolean).join(" | ");
+        const enlaceImagen = obtenerUrlImagenWhatsApp(producto.imagen);
 
         mensaje += `🛍️ ${nombreProducto}${extra ? ` (${extra})` : ""}\n`;
         mensaje += `Cantidad: ${producto.cantidad}\n`;
         mensaje += `Precio: ${formatoPrecio(producto.precio)}\n`;
-        mensaje += `Subtotal: ${formatoPrecio(subtotal)}\n\n`;
+        mensaje += `Subtotal: ${formatoPrecio(subtotal)}\n`;
+        if (enlaceImagen) {
+            mensaje += `🖼️ Imagen: ${enlaceImagen}\n`;
+        }
+        mensaje += `\n`;
     });
 
     const total = carrito.reduce(
