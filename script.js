@@ -10,7 +10,7 @@
 // 573001234567
 
 const NUMERO_WHATSAPP = "573147122064";
-const URL_ESTADOS_SHEETS = "https://script.google.com/macros/s/AKfycbypmRbvrpZQcLwisJDWOC-JzCOTYIfisqw328ZNlvQ0qenrucxsKpHI97Xn-ZThBbmL/exec";
+const URL_ESTADOS_SHEETS = "https://script.google.com/macros/s/AKfycbwuNfVsIjdj9WgEH3Q681G3BY3IF-QBoMiACgxQuMbNAHQ2C7nqzPLUl9k4Y8-qF1eC/exec";
 
 // AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
 const AVISO_MANTENIMIENTO_ACTIVO = true;
@@ -1228,7 +1228,16 @@ async function abrirRastreoPedido(codigoInicial = "") {
 // ==========================================
 // COMPRAR POR WHATSAPP (CON VISTA PREVIA DE IMAGEN)
 // ==========================================
+function registrarPedidoEnSheets(codigo, estado = 1) {
+    if (!URL_ESTADOS_SHEETS || URL_ESTADOS_SHEETS.includes("PEGA_AQUI")) return;
 
+    fetch(URL_ESTADOS_SHEETS, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ codigo, estado })
+    }).catch(() => {});
+}
 function cerrarResumenCompra() {
     document.getElementById("resumen-compra-overlay")?.remove();
 }
@@ -1255,7 +1264,7 @@ function enviarPedidoWhatsAppFinal() {
         estado: 1,
         items: resumenItems
     });
-
+registrarPedidoEnSheets(codigoPedido, 1);
     let mensaje = `Hola, Aura Fashion 👋\n\n`;
     mensaje += `Código de pedido: *${codigoPedido}*\n`;
     mensaje += "Quiero realizar el siguiente pedido:\n\n";
