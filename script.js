@@ -11,10 +11,6 @@
 
 const NUMERO_WHATSAPP = "573147122064";
 
-// URL base de tu tienda en GitHub Pages (terminada en /)
-// Ejemplo: "https://tu-usuario.github.io/aura-fashion/"
-const URL_BASE_TIENDA = "https://eljilarbokeda-web.github.io/aura-fashion/#productos";
-
 // AVISO DE MANTENIMIENTO (true = activo en cada carga, false = desactivado)
 const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
@@ -945,48 +941,32 @@ function cerrarCarrito() {
 
 
 // ==========================================
-// COMPRAR POR WHATSAPP
+// COMPRAR POR WHATSAPP (CON VISTA PREVIA DE IMAGEN)
 // ==========================================
 
-function obtenerUrlImagenWhatsApp(rutaImagen) {
-    if (!rutaImagen) return "";
-    if (/^https?:\/\//i.test(rutaImagen)) {
-        return rutaImagen;
-    }
-    if (URL_BASE_TIENDA && URL_BASE_TIENDA.trim()) {
-        const baseLimpia = URL_BASE_TIENDA.trim().replace(/\/+$/, "");
-        const rutaLimpia = rutaImagen.replace(/^\/+/, "");
-        return `${baseLimpia}/${rutaLimpia}`;
-    }
-    return rutaImagen;
+function cerrarResumenCompra() {
+    document.getElementById("resumen-compra-overlay")?.remove();
 }
 
-function comprarWhatsApp() {
-    if (carrito.length === 0) {
-        alert("Tu carrito está vacío.");
-        return;
-    }
+function enviarPedidoWhatsAppFinal() {
+    if (carrito.length === 0) return;
 
     let mensaje = "Hola, Aura Fashion 👋\n\n";
     mensaje += "Quiero realizar el siguiente pedido:\n\n";
 
     carrito.forEach(producto => {
-        const nombreProducto = producto.nombre || producto.categoria;
+        const marca = obtenerMarcaProducto(producto);
+        const nombreProducto = producto.nombre || `${marca} - ${producto.categoria}`;
         const subtotal = producto.precio * producto.cantidad;
         const extra = [
             producto.talla ? `Talla ${producto.talla}` : "",
             producto.color ? `Color ${producto.color}` : ""
         ].filter(Boolean).join(" | ");
-        const enlaceImagen = obtenerUrlImagenWhatsApp(producto.imagen);
 
         mensaje += `🛍️ ${nombreProducto}${extra ? ` (${extra})` : ""}\n`;
         mensaje += `Cantidad: ${producto.cantidad}\n`;
         mensaje += `Precio: ${formatoPrecio(producto.precio)}\n`;
-        mensaje += `Subtotal: ${formatoPrecio(subtotal)}\n`;
-        if (enlaceImagen) {
-            mensaje += `🖼️ Imagen: ${enlaceImagen}\n`;
-        }
-        mensaje += `\n`;
+        mensaje += `Subtotal: ${formatoPrecio(subtotal)}\n\n`;
     });
 
     const total = carrito.reduce(
@@ -998,8 +978,91 @@ function comprarWhatsApp() {
     mensaje += "Quedo atento/a para confirmar mi pedido. 😊";
 
     const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-
     window.open(url, "_blank");
+}
+
+function comprarWhatsApp() {
+    if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    cerrarResumenCompra();
+
+    const total = carrito.reduce(
+        (suma, producto) => suma + producto.precio * producto.cantidad,
+        0
+    );
+
+    const itemsHtml = carrito.map(producto => {
+        const marca = obtenerMarcaProducto(producto);
+        const nombreProducto = producto.nombre || `${marca} - ${producto.categoria}`;
+        const extra = [
+            producto.talla ? `Talla ${producto.talla}` : "",
+            producto.color ? `Color ${producto.color}` : ""
+        ].filter(Boolean).join(" • ");
+
+        return `
+            <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;">
+                <img
+                    src="${producto.imagen}"
+                    alt="${nombreProducto}"
+                    style="width:68px;height:78px;object-fit:cover;border-radius:6px;flex-shrink:0;"
+                >
+                <div style="flex:1;text-align:left;">
+                    <div style="font-weight:700;font-size:14px;color:#111;">${nombreProducto}</div>
+                    ${extra ? `<div style="font-size:12px;color:#666;margin-top:2px;">${extra}</div>` : ""}
+                    <div style="font-size:12px;color:#444;margin-top:4px;">
+                        Cantidad: <strong>${producto.cantidad}</strong> • ${formatoPrecio(producto.precio * producto.cantidad)}
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    const overlay = document.createElement("div");
+    overlay.id = "resumen-compra-overlay";
+    overlay.style.cssText = `
+        position:fixed;inset:0;background:rgba(0,0,0,0.7);
+        display:flex;align-items:center;justify-content:center;
+        padding:16px;z-index:2000;
+    `;
+
+    overlay.innerHTML = `
+        <div style="
+            width:100%;max-width:440px;max-height:88vh;overflow-y:auto;
+            background:#fff;border-radius:10px;padding:20px;
+            box-shadow:0 20px 50px rgba(0,0,0,0.35);font-family:'Montserrat',sans-serif;
+        ">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;">
+                <h3 style="font-size:17px;color:#111;margin:0;">Vista previa de tu compra</h3>
+                <button type="button" onclick="cerrarResumenCompra()" style="border:none;background:transparent;font-size:22px;cursor:pointer;">✕</button>
+            </div>
+
+            <div style="margin:12px 0;">
+                ${itemsHtml}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;margin:14px 0;">
+                <span>Total:</span>
+                <span>${formatoPrecio(total)}</span>
+            </div>
+
+            <button
+                type="button"
+                onclick="enviarPedidoWhatsAppFinal()"
+                class="buy-button"
+            >
+                💬 Continuar a WhatsApp
+            </button>
+        </div>
+    `;
+
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) cerrarResumenCompra();
+    });
+
+    document.body.appendChild(overlay);
 }
 
 
