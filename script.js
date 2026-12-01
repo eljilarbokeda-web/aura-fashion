@@ -1144,17 +1144,22 @@ async function abrirRastreoPedido(codigoInicial = "") {
     const pedidos = obtenerPedidosGuardados();
     const codigoActivo = (codigoInicial || pedidos[0]?.codigo || "").toUpperCase();
 
-    let pedidoEncontrado = pedidos.find(p => p.codigo === codigoActivo)
-        || (ESTADOS_PEDIDOS_MANUAL[codigoActivo]
-            ? { codigo: codigoActivo, fecha: "Actualizado por tienda", items: [], estado: ESTADOS_PEDIDOS_MANUAL[codigoActivo] }
-            : (codigoActivo ? { codigo: codigoActivo, fecha: "Pedido registrado", items: [], estado: 1 } : null));
+    const pedidoLocal = pedidos.find(p => p.codigo === codigoActivo);
+const estadoManual = ESTADOS_PEDIDOS_MANUAL?.[codigoActivo];
+let pedidoEncontrado = pedidoLocal
+    ? { ...pedidoLocal }
+    : (estadoManual ? { codigo: codigoActivo, fecha: "Actualizado por tienda", items: [], estado: estadoManual } : null);
 
-    if (codigoActivo && pedidoEncontrado) {
-        const estadoSheets = await consultarEstadoEnSheets(codigoActivo);
-        if (estadoSheets) {
-            pedidoEncontrado = { ...pedidoEncontrado, estado: estadoSheets, fecha: "Actualizado en tiempo real" };
-        }
+if (codigoActivo) {
+    const estadoSheets = await consultarEstadoEnSheets(codigoActivo);
+    if (estadoSheets) {
+        pedidoEncontrado = {
+            ...(pedidoEncontrado || { codigo: codigoActivo, items: [] }),
+            estado: estadoSheets,
+            fecha: "Actualizado en tiempo real"
+        };
     }
+}
 
     const estadoNivel = pedidoEncontrado ? obtenerEstadoActualPedido(pedidoEncontrado) : 0;
 
