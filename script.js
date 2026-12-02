@@ -188,6 +188,28 @@ const productos = [
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Azul"]
     },
+     {
+    id: 18,
+    nombre: "FRENTE",
+    marca: "GODSPEED",
+    categoria: "HOMBRE",
+    precio: 90000,
+    imagen: "GODSPEED1.jpg", 
+    tallas: ["S", "M", "L", "XL"],
+    colores: ["Negro", "Azul"]      
+
+},
+{
+    id: 19,
+    nombre: "ATRAS",
+    marca: "GODSPEED",
+    categoria: "HOMBRE",
+    precio: 90000,
+    imagen: "GODSPEED1.jpg",
+    tallas: ["S", "M", "L", "XL"],
+    colores: ["Negro", "Azul"]      
+  
+},
     {
         id: 11,
         nombre: "",
@@ -212,22 +234,7 @@ const productos = [
         precio: 0,
         imagen: "producto9.jpg"
     },
-    {
-    id: 18,
-    nombre: "FRENTE",
-    categoria: "HOMBRE",
-    precio: 90000,
-    imagen: "GODSPEED1.jpg",       
-
-},
-{
-    id: 19,
-    nombre: "ATRAS",
-    categoria: "HOMBRE",
-    precio: 90000,
-    imagen: "GODSPEED1.jpg",      
-  
-}
+   
 ];
 
 
