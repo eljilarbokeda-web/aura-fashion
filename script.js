@@ -214,18 +214,18 @@ const productos = [
     },
     {
     id: "18",
-    nombre: "DELANTE",
-    categoria: "Godspeed",
+    nombre: "",
+    categoria: "HOMBRE",
     precio: 90000,
-    imagen: "GODSPEED1.jpg",       // Frente (la que se ve primero)
+    imagen: "GODSPEED1.jpg",       
 
 },
 {
     id: "19",
-    nombre: "ATRAS",
-    categoria: "Godspeed",
+    nombre: "",
+    categoria: "HOMBRE",
     precio: 90000,
-    imagen: "GODSPEED1.jpg",       // Frente (la que se ve primero)
+    imagen: "GODSPEED1.jpg",      
   
 }
 ];
