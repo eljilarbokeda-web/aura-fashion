@@ -25,7 +25,10 @@ const LOGOS_MARCAS = {
     GEF: "LOGOGEF.jpg",
     JORDAN: "LOGOJORDAN.jpg",
     NIKE: "LOGONIKE.jpg",
-    ADIDAS: "LOGOADIDAS.jpg"
+    ADIDAS: "LOGOADIDAS.jpg",
+    GODSPEED:"LOGOGODSPEED.jpg",
+    EMOTION:LOGOEMOTION.jpg,
+    TRAPSTAR:LOGOTRAPSTAR.jpg
 };
 
 // IMAGEN DE RESPALDO POR MARCA (si no hay logo disponible)
@@ -210,12 +213,20 @@ const productos = [
         imagen: "producto9.jpg"
     },
     {
-    id: "godspeed-1",
-    nombre: "Camiseta Godspeed",
+    id: "18",
+    nombre: "DELANTE",
     categoria: "Godspeed",
-    precio: 140000,
+    precio: 90000,
     imagen: "GODSPEED1.jpg",       // Frente (la que se ve primero)
-    imagenDorso: "GODSPEED2.jpg"   // Espalda (la que sale al girar)
+
+},
+{
+    id: "19",
+    nombre: "ATRAS",
+    categoria: "Godspeed",
+    precio: 90000,
+    imagen: "GODSPEED1.jpg",       // Frente (la que se ve primero)
+  
 }
 ];
 
@@ -1425,100 +1436,3 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
-(() => {
-    const MAPA_DORSO = {
-        "GODSPEAD1.jpg": "GODSPEAD2.jpg"
-        // Agrega más pares aquí:
-        // "img/otra-frente.jpg": "img/otra-espalda.jpg"
-    };
-
-    function obtenerDorso(img) {
-        if (!img) return "";
-        if (img.dataset.dorso) return img.dataset.dorso;
-        const srcActual = img.getAttribute("src") || "";
-        for (const [frente, dorso] of Object.entries(MAPA_DORSO)) {
-            if (srcActual.endsWith(frente)) return dorso;
-        }
-        return "";
-    }
-
-    function alternarVista(img) {
-        const dorso = obtenerDorso(img);
-        if (!dorso) return false;
-
-        if (!img.dataset.frente) {
-            img.dataset.frente = img.getAttribute("src") || "";
-        }
-        const srcActual = img.getAttribute("src") || "";
-        const estaEnDorso = srcActual.endsWith(dorso);
-        img.setAttribute("src", estaEnDorso ? img.dataset.frente : dorso);
-        return !estaEnDorso;
-    }
-
-    function agregarBotonesMovil() {
-        document.querySelectorAll("img").forEach((img) => {
-            if (!obtenerDorso(img)) return;
-            const padre = img.parentElement;
-            if (!padre || padre.querySelector(".btn-girar-prenda")) return;
-
-            if (getComputedStyle(padre).position === "static") {
-                padre.style.position = "relative";
-            }
-
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "btn-girar-prenda";
-            btn.textContent = "Girar";
-            btn.style.cssText = `
-                position:absolute;
-                right:8px;
-                bottom:8px;
-                z-index:5;
-                padding:4px 8px;
-                font-size:11px;
-                font-weight:700;
-                border:none;
-                border-radius:6px;
-                background:rgba(17,17,17,0.82);
-                color:#fff;
-                cursor:pointer;
-            `;
-
-            btn.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const ahoraEsDorso = alternarVista(img);
-                btn.textContent = ahoraEsDorso ? "Frente" : "Girar";
-            });
-
-            padre.appendChild(btn);
-        });
-    }
-
-    // Escritorio: hover sobre la tarjeta o imagen
-    document.addEventListener("mouseover", (e) => {
-        const tarjeta = e.target.closest(".producto, .product-card, .card, article, .item");
-        const img = tarjeta ? tarjeta.querySelector("img") : e.target.closest("img");
-        const dorso = obtenerDorso(img);
-        if (img && dorso) {
-            if (!img.dataset.frente) img.dataset.frente = img.getAttribute("src") || "";
-            if (!(img.getAttribute("src") || "").endsWith(dorso)) {
-                img.setAttribute("src", dorso);
-            }
-        }
-    });
-
-    document.addEventListener("mouseout", (e) => {
-        const tarjeta = e.target.closest(".producto, .product-card, .card, article, .item");
-        const img = tarjeta ? tarjeta.querySelector("img") : e.target.closest("img");
-        if (img && img.dataset.frente) {
-            if (tarjeta && tarjeta.contains(e.relatedTarget)) return;
-            if (!tarjeta && img.contains(e.relatedTarget)) return;
-            img.setAttribute("src", img.dataset.frente);
-        }
-    });
-
-    document.addEventListener("DOMContentLoaded", agregarBotonesMovil);
-    window.addEventListener("load", agregarBotonesMovil);
-    setTimeout(agregarBotonesMovil, 800);
-})();
