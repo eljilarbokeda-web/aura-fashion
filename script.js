@@ -214,8 +214,8 @@ const productos = [
     nombre: "Camiseta Godspeed",
     categoria: "Godspeed",
     precio: 140000,
-    imagen: "GODSPEAD1.jpg",       // Frente (la que se ve primero)
-    imagenDorso: "GODSPEAD2.jpg"   // Espalda (la que sale al girar)
+    imagen: "GODSPEED1.jpg",       // Frente (la que se ve primero)
+    imagenDorso: "GODSPEED2.jpg"   // Espalda (la que sale al girar)
 }
 ];
 
