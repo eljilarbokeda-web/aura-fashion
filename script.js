@@ -17,7 +17,7 @@ const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
 
 // ORDEN DE MARCAS PARA MOSTRAR EN ORDEN
-const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN", "NIKE", "ADIDAS", "GODSPEED"];
+const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN", "NIKE", "ADIDAS", "GODSPEED","EMOTION","TRAPSTAR"];
 
 // LOGO DE CADA MARCA (todos en formato .jpg)
 const LOGOS_MARCAS = {
@@ -187,7 +187,7 @@ const productos = [
         precio: 0,
         imagen: "BUSOADIDASNEGRO.jpg",
         tallas: ["S", "M", "L", "XL"],
-        colores: ["Negro", "Azul"]
+        colores: ["Negro", "Azul","ROJA"]
     },
     {
         id: 18,
@@ -198,7 +198,7 @@ const productos = [
         precio: 90000,
         imagen: "GODSPEED1.jpg",
         tallas: ["S", "M", "L", "XL"],
-        colores: ["Negro", "Azul"]
+        colores: ["Negro", "Azul","ROJA"]
     },
     {
         id: 19,
@@ -209,7 +209,29 @@ const productos = [
         precio: 90000,
         imagen: "GODSPEED2.jpg",
         tallas: ["S", "M", "L", "XL"],
-        colores: ["Negro", "Azul"]
+        colores: ["Negro", "Azul","ROJA"]
+    },
+     {
+        id: 20,
+        nombre: "FRENTE",
+        marca: "GODSPEED",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "GODSPEED3.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+     {
+        id: 21,
+        nombre: "ATRAS",
+        marca: "GODSPEED",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "GODSPEED4.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
     },
     {
         id: 11,
