@@ -191,7 +191,7 @@ const productos = [
     },
     {
         id: 18,
-        nombre: "B,FRENTE",
+        nombre: "",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista delantera de la camiseta Godspeed.",
@@ -202,7 +202,7 @@ const productos = [
     },
     {
         id: 19,
-        nombre: "B,ATRAS",
+        nombre: "",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
@@ -213,7 +213,7 @@ const productos = [
     },
      {
         id: 20,
-        nombre: "R,FRENTE",
+        nombre: "",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista delantera de la camiseta Godspeed.",
@@ -224,7 +224,7 @@ const productos = [
     },
      {
         id: 21,
-        nombre: "R,ATRAS",
+        nombre: "",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
@@ -235,7 +235,7 @@ const productos = [
     },
     {
         id: 22,
-        nombre: "B,ATRAS",
+        nombre: "",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista delantera de la camiseta Godspeed.",
@@ -246,7 +246,7 @@ const productos = [
     },
     {
         id: 23,
-        nombre: "B,ATRAS",
+        nombre: "",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
@@ -257,7 +257,7 @@ const productos = [
     },
      {
         id: 24,
-        nombre: "B,FRENTE",
+        nombre: "",
         marca: "TRAPSTAR",
         categoria: "HOMBRE",
         descripcion: "Vista delantera de la camiseta Godspeed.",
@@ -268,7 +268,7 @@ const productos = [
     },
     {
         id: 25,
-        nombre: "B,ATRAS",
+        nombre: "",
         marca: "TRAPSTAR",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
@@ -277,6 +277,95 @@ const productos = [
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Azul","ROJA"]
     },
+    {
+        id: 26,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista DELANTERA de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR1.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 27,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR2.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 28,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista DELANTERA de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR3.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 29,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR4.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 30,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista DELANTERA de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR5.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 31,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR6.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 32,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista DELANTERA de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR7.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 33,
+        nombre: "",
+        marca: "HELLSTAR",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "HELLSTAR8.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+
     {
         id: 11,
         nombre: "",
