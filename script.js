@@ -191,7 +191,7 @@ const productos = [
     },
     {
         id: 18,
-        nombre: "FRENTE",
+        nombre: "B,FRENTE",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista frontal de la camiseta Godspeed.",
@@ -202,7 +202,7 @@ const productos = [
     },
     {
         id: 19,
-        nombre: "ATRAS",
+        nombre: "B,ATRAS",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
@@ -213,7 +213,7 @@ const productos = [
     },
      {
         id: 20,
-        nombre: "FRENTE",
+        nombre: "R,FRENTE",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
@@ -224,12 +224,34 @@ const productos = [
     },
      {
         id: 21,
-        nombre: "ATRAS",
+        nombre: "R,ATRAS",
         marca: "GODSPEED",
         categoria: "HOMBRE",
         descripcion: "Vista trasera de la camiseta Godspeed.",
         precio: 90000,
         imagen: "GODSPEED4.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 22,
+        nombre: "B,ATRAS",
+        marca: "GODSPEED",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "GODSPEED5.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul","ROJA"]
+    },
+    {
+        id: 23,
+        nombre: "B,ATRAS",
+        marca: "GODSPEED",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "GODSPEED6.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Azul","ROJA"]
     },
