@@ -208,7 +208,15 @@ const productos = [
         descripcion: ".",
         precio: 0,
         imagen: "producto9.jpg"
-    }
+    },
+    {
+    id: "godspeed-1",
+    nombre: "Camiseta Godspeed",
+    categoria: "Godspeed",
+    precio: 140000,
+    imagen: "GODSPEAD1.jpg",       // Frente (la que se ve primero)
+    imagenDorso: "GODSPEAD2.jpg"   // Espalda (la que sale al girar)
+}
 ];
 
 
