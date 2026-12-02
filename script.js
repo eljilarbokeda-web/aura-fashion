@@ -17,7 +17,7 @@ const AVISO_MANTENIMIENTO_ACTIVO = true;
 const MENSAJE_MANTENIMIENTO = "Estamos actualizando la tienda, pero puedes seguir viendo los productos.";
 
 // ORDEN DE MARCAS PARA MOSTRAR EN ORDEN
-const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN", "NIKE", "ADIDAS"];
+const ORDEN_MARCAS = ["HELLSTAR", "GEF", "JORDAN", "NIKE", "ADIDAS", "GODSPEED"];
 
 // LOGO DE CADA MARCA (todos en formato .jpg)
 const LOGOS_MARCAS = {
@@ -26,9 +26,9 @@ const LOGOS_MARCAS = {
     JORDAN: "LOGOJORDAN.jpg",
     NIKE: "LOGONIKE.jpg",
     ADIDAS: "LOGOADIDAS.jpg",
-    GODSPEED:"LOGOGODSPEED.jpg",
-    EMOTION:LOGOEMOTION.jpg,
-    TRAPSTAR:LOGOTRAPSTAR.jpg
+    GODSPEED: "LOGOGODSPEED.jpg",
+    EMOTION: "LOGOEMOTION.jpg",
+    TRAPSTAR: "LOGOTRAPSTAR.jpg"
 };
 
 // IMAGEN DE RESPALDO POR MARCA (si no hay logo disponible)
@@ -37,7 +37,8 @@ const IMAGEN_PRINCIPAL_MARCA = {
     GEF: "CAMISILLAGEF.jpg",
     JORDAN: "CAMISETAJORDAN.jpg",
     NIKE: "CAMISETANIKENEGRO.jpg",
-    ADIDAS: "CAMISETAADIDASNEGRO.jpg"
+    ADIDAS: "CAMISETAADIDASNEGRO.jpg",
+    GODSPEED: "GODSPEED1.jpg"
 };
 
 
@@ -188,28 +189,28 @@ const productos = [
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Azul"]
     },
-     {
-    id: 18,
-    nombre: "FRENTE",
-    marca: "GODSPEED",
-    categoria: "HOMBRE",
-    precio: 90000,
-    imagen: "GODSPEED1.jpg", 
-    tallas: ["S", "M", "L", "XL"],
-    colores: ["Negro", "Azul"]      
-
-},
-{
-    id: 19,
-    nombre: "ATRAS",
-    marca: "GODSPEED",
-    categoria: "HOMBRE",
-    precio: 90000,
-    imagen: "GODSPEED1.jpg",
-    tallas: ["S", "M", "L", "XL"],
-    colores: ["Negro", "Azul"]      
-  
-},
+    {
+        id: 18,
+        nombre: "FRENTE",
+        marca: "GODSPEED",
+        categoria: "HOMBRE",
+        descripcion: "Vista frontal de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "GODSPEED1.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul"]
+    },
+    {
+        id: 19,
+        nombre: "ATRAS",
+        marca: "GODSPEED",
+        categoria: "HOMBRE",
+        descripcion: "Vista trasera de la camiseta Godspeed.",
+        precio: 90000,
+        imagen: "GODSPEED2.jpg",
+        tallas: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Azul"]
+    },
     {
         id: 11,
         nombre: "",
@@ -233,10 +234,8 @@ const productos = [
         descripcion: ".",
         precio: 0,
         imagen: "producto9.jpg"
-    },
-   
+    }
 ];
-
 
 // ==========================================
 // AVISO DE MANTENIMIENTO (CADA CARGA)
