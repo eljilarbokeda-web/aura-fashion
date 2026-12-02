@@ -213,16 +213,16 @@ const productos = [
         imagen: "producto9.jpg"
     },
     {
-    id: "18",
-    nombre: "",
+    id: 18,
+    nombre: "FRENTE",
     categoria: "HOMBRE",
     precio: 90000,
     imagen: "GODSPEED1.jpg",       
 
 },
 {
-    id: "19",
-    nombre: "",
+    id: 19,
+    nombre: "ATRAS",
     categoria: "HOMBRE",
     precio: 90000,
     imagen: "GODSPEED1.jpg",      
