@@ -45,44 +45,44 @@ const IMAGEN_PRINCIPAL_MARCA = {
 const productos = [
     {
         id: 1,
-        nombre: "Buso Hellstar 1",
+        nombre: "",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Comodo y de buena calidad.",
-        precio: 0,
+        precio: 185000,
         imagen: "BUSOHELLSTAR1.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Gris"]
     },
     {
         id: 2,
-        nombre: "Buso Hellstar 2",
+        nombre: "",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Estilo urbano y moderno.",
-        precio: 0,
+        precio: 185000,
         imagen: "BUSOHELLSTAR2.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Carbón"]
     },
     {
         id: 3,
-        nombre: "Sudadera Hellstar 1",
+        nombre: "",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Sudadera cómoda de alta calidad.",
-        precio: 0,
+        precio: 145000,
         imagen: "SUDADERAHELLSTAR3.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Hueso"]
     },
     {
         id: 4,
-        nombre: "Sudadera Hellstar 2",
+        nombre: "",
         marca: "HELLSTAR",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y abrigado.",
-        precio: 0,
+        precio: 145000,
         imagen: "SUDADERAHELLSTAR4.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Gris Oscuro"]
@@ -93,7 +93,7 @@ const productos = [
         marca: "GEF",
         categoria: "HOMBRE",
         descripcion: "Diseño exclusivo y unicomo, como solo GEF lo sabe hacer.",
-        precio: 0,
+        precio: 45000,
         imagen: "CAMISILLAGEF.jpg"
     },
     {
@@ -102,7 +102,7 @@ const productos = [
         marca: "GEF",
         categoria: "HOMBRE",
         descripcion: "Camisilla GEF tambien viene en Color negro tu opcion segura.",
-        precio: 0,
+        precio: 45000,
         imagen: "CAMISILLAGEFNEGRA.jpg"
     },
     {
@@ -111,7 +111,7 @@ const productos = [
         marca: "GEF",
         categoria: "HOMBRE",
         descripcion: "Camiseta GEF comoda suave y unica para ti.",
-        precio: 0,
+        precio: 95000,
         imagen: "CAMISETAGEF.jpg"
     },
     {
@@ -120,7 +120,7 @@ const productos = [
         marca: "GEF",
         categoria: "HOMBRE",
         descripcion: "Camiseta GEF blanca deslubra tu estilo.",
-        precio: 0,
+        precio: 95000,
         imagen: "CAMISETAGEFBLANCA.jpg"
     },
     {
@@ -129,7 +129,7 @@ const productos = [
         marca: "JORDAN",
         categoria: "HOMBRE",
         descripcion: "Camiseta JD estilo unico.",
-        precio: 0,
+        precio: 75000,
         imagen: "CAMISETAJORDAN.jpg"
     },
     {
@@ -138,7 +138,7 @@ const productos = [
         marca: "JORDAN",
         categoria: "HOMBRE",
         descripcion: "Blanca con la calidad de JD en su fondo.",
-        precio: 0,
+        precio: 76000,
         imagen: "CAMISETAJORDANBLANCA.jpg"
     },
     {
@@ -147,7 +147,7 @@ const productos = [
         marca: "NIKE",
         categoria: "HOMBRE",
         descripcion: "Camiseta Nike cómoda y versátil para el día a día.",
-        precio: 0,
+        precio: 80000,
         imagen: "CAMISETANIKENEGRO.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Blanco"]
@@ -158,7 +158,7 @@ const productos = [
         marca: "NIKE",
         categoria: "HOMBRE",
         descripcion: "Estilo deportivo y urbano con el sello de Nike.",
-        precio: 0,
+        precio: 148000,
         imagen: "BUSONIKENEGRO.jpg",
         tallas: ["S", "M", "L", "XL"],
         colores: ["Negro", "Gris"]
@@ -1417,3 +1417,100 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+(() => {
+    const MAPA_DORSO = {
+        "GODSPEAD1.jpg": "GODSPEAD2.jpg"
+        // Agrega más pares aquí:
+        // "img/otra-frente.jpg": "img/otra-espalda.jpg"
+    };
+
+    function obtenerDorso(img) {
+        if (!img) return "";
+        if (img.dataset.dorso) return img.dataset.dorso;
+        const srcActual = img.getAttribute("src") || "";
+        for (const [frente, dorso] of Object.entries(MAPA_DORSO)) {
+            if (srcActual.endsWith(frente)) return dorso;
+        }
+        return "";
+    }
+
+    function alternarVista(img) {
+        const dorso = obtenerDorso(img);
+        if (!dorso) return false;
+
+        if (!img.dataset.frente) {
+            img.dataset.frente = img.getAttribute("src") || "";
+        }
+        const srcActual = img.getAttribute("src") || "";
+        const estaEnDorso = srcActual.endsWith(dorso);
+        img.setAttribute("src", estaEnDorso ? img.dataset.frente : dorso);
+        return !estaEnDorso;
+    }
+
+    function agregarBotonesMovil() {
+        document.querySelectorAll("img").forEach((img) => {
+            if (!obtenerDorso(img)) return;
+            const padre = img.parentElement;
+            if (!padre || padre.querySelector(".btn-girar-prenda")) return;
+
+            if (getComputedStyle(padre).position === "static") {
+                padre.style.position = "relative";
+            }
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-girar-prenda";
+            btn.textContent = "Girar";
+            btn.style.cssText = `
+                position:absolute;
+                right:8px;
+                bottom:8px;
+                z-index:5;
+                padding:4px 8px;
+                font-size:11px;
+                font-weight:700;
+                border:none;
+                border-radius:6px;
+                background:rgba(17,17,17,0.82);
+                color:#fff;
+                cursor:pointer;
+            `;
+
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const ahoraEsDorso = alternarVista(img);
+                btn.textContent = ahoraEsDorso ? "Frente" : "Girar";
+            });
+
+            padre.appendChild(btn);
+        });
+    }
+
+    // Escritorio: hover sobre la tarjeta o imagen
+    document.addEventListener("mouseover", (e) => {
+        const tarjeta = e.target.closest(".producto, .product-card, .card, article, .item");
+        const img = tarjeta ? tarjeta.querySelector("img") : e.target.closest("img");
+        const dorso = obtenerDorso(img);
+        if (img && dorso) {
+            if (!img.dataset.frente) img.dataset.frente = img.getAttribute("src") || "";
+            if (!(img.getAttribute("src") || "").endsWith(dorso)) {
+                img.setAttribute("src", dorso);
+            }
+        }
+    });
+
+    document.addEventListener("mouseout", (e) => {
+        const tarjeta = e.target.closest(".producto, .product-card, .card, article, .item");
+        const img = tarjeta ? tarjeta.querySelector("img") : e.target.closest("img");
+        if (img && img.dataset.frente) {
+            if (tarjeta && tarjeta.contains(e.relatedTarget)) return;
+            if (!tarjeta && img.contains(e.relatedTarget)) return;
+            img.setAttribute("src", img.dataset.frente);
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", agregarBotonesMovil);
+    window.addEventListener("load", agregarBotonesMovil);
+    setTimeout(agregarBotonesMovil, 800);
+})();
