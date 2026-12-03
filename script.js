@@ -115,7 +115,7 @@ const productos = [
         marca: "GEF",
         categoria: "HOMBRE",
         descripcion: "Camiseta GEF comoda suave y unica para ti.",
-        precio: 95000,
+        precio: 80000,
         imagen: "CAMISETAGEF.jpg"
     },
     {
@@ -124,7 +124,7 @@ const productos = [
         marca: "GEF",
         categoria: "HOMBRE",
         descripcion: "Camiseta GEF blanca deslubra tu estilo.",
-        precio: 95000,
+        precio: 80000,
         imagen: "CAMISETAGEFBLANCA.jpg"
     },
     {
